@@ -32,13 +32,24 @@ class Store(context: Context) {
         return p.edit().putString("extra_date", date.toString()).putLong("extra_start", usageNowMs).commit()
     }
 
-    // ---- 이번 주 제한 해제 (주 1회, 월요일 00:00에 초기화) ----
-    fun weekUnlocked(date: LocalDate): Boolean =
-        p.getString("week_unlock", null) == TimeRules.weekStart(date).toString()
+    // ---- 이번 주 제한 해제 ----
+    // 일주일(월~일)에 한 번 쓸 수 있고, 누른 그 날 하루(24:00까지)만 제한이 꺼진다. 다음 날부터는 다시 제한된다.
+    // week_unlock = 사용한 주의 월요일, week_unlock_day = 실제로 사용한 날짜.
+    // (예전 버전은 week_unlock만 저장했으므로, 그 기록은 "이번 주에 사용함, 오늘은 해제 아님"으로 본다.)
+
+    /** 오늘 제한 해제가 켜져 있는지 (해제를 누른 바로 그 날짜만). */
+    fun unlockedOn(date: LocalDate): Boolean = p.getString("week_unlock_day", null) == date.toString()
+
+    /** 이번 주에 아직 제한 해제를 쓰지 않았는지. 다음 주 월요일 00:00에 다시 쓸 수 있다. */
+    fun weekUnlockAvailable(date: LocalDate): Boolean =
+        p.getString("week_unlock", null) != TimeRules.weekStart(date).toString()
 
     fun useWeekUnlock(date: LocalDate): Boolean {
-        if (weekUnlocked(date)) return false
-        return p.edit().putString("week_unlock", TimeRules.weekStart(date).toString()).commit()
+        if (!weekUnlockAvailable(date)) return false
+        return p.edit()
+            .putString("week_unlock", TimeRules.weekStart(date).toString())
+            .putString("week_unlock_day", date.toString())
+            .commit()
     }
 
     // ---- 초과 화면이 떠 있던 시간 (사용시간에서 제외) ----

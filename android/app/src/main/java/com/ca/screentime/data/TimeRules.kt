@@ -19,9 +19,6 @@ object TimeRules {
     fun weekStart(date: LocalDate): LocalDate =
         date.with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY))
 
-    /** 이번 주 마지막 날(일요일). 제한 해제는 이 날 24:00까지 유지된다. */
-    fun weekLastDay(date: LocalDate): LocalDate = weekStart(date).plusDays(6)
-
     /** 다음 주 시작(월요일 00:00) = 주간 제한 해제를 다시 쓸 수 있는 날. */
     fun nextWeekStart(date: LocalDate): LocalDate = weekStart(date).plusWeeks(1)
 

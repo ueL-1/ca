@@ -28,8 +28,17 @@ class RulesTest {
     }
 
     @Test
-    fun weekUnlockOverridesEverything() {
-        assertEquals(Mode.WEEK_UNLOCKED, LimitRules.evaluate(500 * min, 180, null, true).mode)
+    fun unlockedTodayOverridesLimit() {
+        val e = LimitRules.evaluate(500 * min, 180, null, unlockedToday = true, weekUnlockAvailable = false)
+        assertEquals(Mode.UNLOCKED_TODAY, e.mode)
+        assertTrue(e.exceeded)
+    }
+
+    @Test
+    fun usedEarlierThisWeekMeansLimitAppliesAgain() {
+        val e = LimitRules.evaluate(181 * min, 180, null, unlockedToday = false, weekUnlockAvailable = false)
+        assertEquals(Mode.OVER, e.mode)
+        assertFalse(e.weekUnlockAvailable)
     }
 
     @Test
@@ -40,7 +49,6 @@ class RulesTest {
         assertEquals(LocalDate.of(2026, 11, 23), TimeRules.weekStart(wed))
         assertEquals(LocalDate.of(2026, 11, 23), TimeRules.weekStart(sun))
         assertEquals(mon, TimeRules.weekStart(mon))
-        assertEquals(sun, TimeRules.weekLastDay(wed))
         assertEquals(mon, TimeRules.nextWeekStart(sun))
         assertFalse(TimeRules.weekStart(sun) == TimeRules.weekStart(mon))
     }

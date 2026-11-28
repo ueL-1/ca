@@ -57,9 +57,9 @@ object UsageNotification {
                 progressMax = barMax,
                 progress = barMax,
             )
-            Mode.WEEK_UNLOCKED -> UsageNotificationContent(
-                title = "이번 주 제한 해제 중",
-                text = "오늘 ${TimeRules.words(usedMin)} 사용 · ${TimeRules.shortText(TimeRules.weekLastDay(day))} 24:00까지",
+            Mode.UNLOCKED_TODAY -> UsageNotificationContent(
+                title = "오늘 제한 해제 중",
+                text = "오늘 ${TimeRules.words(usedMin)} 사용 · 내일부터 다시 제한돼요",
                 progressMax = barMax,
                 progress = usedMin.toInt().coerceIn(0, barMax),
             )

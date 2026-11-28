@@ -50,10 +50,10 @@ class UsageNotificationTest {
     }
 
     @Test
-    fun weekUnlockedShowsUsageClampedToLimit() {
+    fun unlockedTodayShowsUsageClampedToLimit() {
         val c = UsageNotification.content(wed, LimitRules.evaluate(205 * min, 180, null, true))
-        assertEquals("이번 주 제한 해제 중", c.title)
-        assertEquals("오늘 3시간 25분 사용 · 11월 29일(일) 24:00까지", c.text)
+        assertEquals("오늘 제한 해제 중", c.title)
+        assertEquals("오늘 3시간 25분 사용 · 내일부터 다시 제한돼요", c.text)
         assertEquals(180, c.progressMax)
         assertEquals(180, c.progress)
     }

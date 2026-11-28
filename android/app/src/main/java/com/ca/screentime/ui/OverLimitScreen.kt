@@ -40,7 +40,8 @@ data class OverlayModel(
     val limitWords: String,
     val tenUsed: Boolean,
     val weekAvailable: Boolean,
-    val weekEndText: String,
+    /** 제한 해제가 끝나는 시각 (오늘 24:00). */
+    val unlockUntilText: String,
     val nextWeekText: String,
     val onUseTen: () -> Unit,
     val onWeekUnlock: () -> Unit,
@@ -113,7 +114,7 @@ fun OverLimitScreen(m: OverlayModel) {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 BigButton(
                     title = "이번 주 제한 해제",
-                    subtitle = if (m.weekAvailable) "이번 주 1회 사용 가능" else "다음 사용: ${m.nextWeekText}",
+                    subtitle = if (m.weekAvailable) "주 1회 · 오늘 하루만 해제" else "다음 사용: ${m.nextWeekText}",
                     enabled = m.weekAvailable,
                     filled = false,
                     onClick = { sheet = true },
@@ -132,7 +133,7 @@ fun OverLimitScreen(m: OverlayModel) {
 
         if (sheet) {
             WeekUnlockSheet(
-                weekEndText = m.weekEndText,
+                unlockUntilText = m.unlockUntilText,
                 nextWeekText = m.nextWeekText,
                 onCancel = { sheet = false },
                 onConfirm = {
@@ -222,7 +223,7 @@ private fun BigButton(
 
 @Composable
 private fun WeekUnlockSheet(
-    weekEndText: String,
+    unlockUntilText: String,
     nextWeekText: String,
     onCancel: () -> Unit,
     onConfirm: () -> Unit,
@@ -242,9 +243,9 @@ private fun WeekUnlockSheet(
                 .padding(start = 20.dp, end = 20.dp, top = 24.dp, bottom = 36.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            Text("이번 주 제한을 해제할까요?", color = Palette.NightInk, fontSize = 20.sp, fontWeight = FontWeight.ExtraBold)
+            Text("오늘 하루 제한을 해제할까요?", color = Palette.NightInk, fontSize = 20.sp, fontWeight = FontWeight.ExtraBold)
             Text(
-                "${weekEndText}까지 사용시간 제한 없이 쓸 수 있어요.\n" +
+                "${unlockUntilText}까지 오늘 하루만 사용시간 제한 없이 쓸 수 있어요. 내일부터는 다시 제한돼요.\n" +
                     "해제는 일주일에 한 번만 쓸 수 있어서, 다음 사용은 ${nextWeekText}부터 가능해요.",
                 color = Palette.NightSheetText,
                 fontSize = 14.sp,

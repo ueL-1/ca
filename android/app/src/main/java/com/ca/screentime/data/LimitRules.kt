@@ -10,8 +10,8 @@ enum class Mode {
     /** 한도 초과 → 다른 앱 제한. */
     OVER,
 
-    /** "이번 주 제한 해제" 사용 중 → 이번 주 일요일 24:00까지 제한 없음. */
-    WEEK_UNLOCKED,
+    /** "이번 주 제한 해제"를 오늘 사용 → 오늘 24:00까지만 제한 없음. 다음 날부터 다시 제한. */
+    UNLOCKED_TODAY,
 }
 
 data class Evaluation(
@@ -23,7 +23,10 @@ data class Evaluation(
     val extraUsedToday: Boolean,
     /** 추가 10분 중 남은 시간(ms). */
     val extraRemainingMs: Long,
-    val weekUnlocked: Boolean,
+    /** 오늘 제한 해제 중인지. */
+    val unlockedToday: Boolean,
+    /** 이번 주에 아직 제한 해제를 쓸 수 있는지. */
+    val weekUnlockAvailable: Boolean,
     /** 오늘 사용시간이 한도에 도달했는지 (추가 시간·주간 해제와 무관). */
     val exceeded: Boolean,
 )
@@ -39,14 +42,15 @@ object LimitRules {
         usageMs: Long,
         limitMinutes: Int,
         extraStartUsageMs: Long?,
-        weekUnlocked: Boolean,
+        unlockedToday: Boolean,
+        weekUnlockAvailable: Boolean = !unlockedToday,
     ): Evaluation {
         val limitMs = limitMinutes * 60_000L
         val exceeded = usageMs >= limitMs
         val extraEnd = extraStartUsageMs?.let { maxOf(it, limitMs) + EXTRA_MS }
         val extraRemaining = if (extraEnd != null) maxOf(0L, extraEnd - usageMs) else 0L
         val mode = when {
-            weekUnlocked -> Mode.WEEK_UNLOCKED
+            unlockedToday -> Mode.UNLOCKED_TODAY
             !exceeded -> Mode.NORMAL
             extraEnd != null && usageMs < extraEnd -> Mode.EXTRA_ACTIVE
             else -> Mode.OVER
@@ -58,7 +62,8 @@ object LimitRules {
             remainingMs = maxOf(0L, limitMs - usageMs),
             extraUsedToday = extraStartUsageMs != null,
             extraRemainingMs = extraRemaining,
-            weekUnlocked = weekUnlocked,
+            unlockedToday = unlockedToday,
+            weekUnlockAvailable = weekUnlockAvailable,
             exceeded = exceeded,
         )
     }

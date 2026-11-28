@@ -160,8 +160,8 @@ class MonitorService : Service() {
             limitLine = if (eval.extraUsedToday) "한도 $limitWords + 추가 10분" else "한도 $limitWords",
             limitWords = limitWords,
             tenUsed = eval.extraUsedToday,
-            weekAvailable = !eval.weekUnlocked,
-            weekEndText = TimeRules.shortText(TimeRules.weekLastDay(day)) + " 24:00",
+            weekAvailable = eval.weekUnlockAvailable,
+            unlockUntilText = TimeRules.shortText(day) + " 24:00",
             nextWeekText = TimeRules.shortText(TimeRules.nextWeekStart(day)) + " 00:00",
             onUseTen = {
                 if (engine.store.useExtra(day, lastUsageMs)) wake.trySend(Unit)

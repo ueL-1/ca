@@ -133,10 +133,10 @@ private fun Header(today: LocalDate, status: Engine.Status?, perms: PermissionSt
                 letterSpacing = (-0.5).sp,
             )
         }
-        val weekUnlocked = status?.eval?.mode == Mode.WEEK_UNLOCKED
+        val unlockedToday = status?.eval?.mode == Mode.UNLOCKED_TODAY
         val (dot, label) = when {
             !perms.core -> Palette.ClayText to "권한 필요"
-            weekUnlocked -> Palette.Clay to "제한 해제 중"
+            unlockedToday -> Palette.Clay to "제한 해제 중"
             else -> Palette.GreenDot to "제한 작동 중"
         }
         Surface(
@@ -179,10 +179,10 @@ private fun SummaryCard(status: Engine.Status?, perms: PermissionState, todayLim
             barFraction = 0f; barColor = Palette.Clay
             caption = "사용정보 접근 권한을 허용하면 사용시간이 표시돼요"
         }
-        mode == Mode.WEEK_UNLOCKED -> {
+        mode == Mode.UNLOCKED_TODAY -> {
             rightLabel = "오늘 한도"; rightValue = TimeRules.words(todayLimit.toLong()); rightColor = Palette.Muted
             barFraction = 1f; barColor = Palette.BarMuted
-            caption = "이번 주 제한 해제 중이라 한도를 넘어도 계속 쓸 수 있어요"
+            caption = "오늘은 제한 해제 중 · 내일부터 다시 제한돼요"
         }
         mode == Mode.EXTRA_ACTIVE -> {
             rightLabel = "추가 시간 남음"
@@ -439,7 +439,9 @@ private fun StepButton(label: String, onClick: () -> Unit, icon: @Composable () 
 private fun StatusTiles(today: LocalDate, status: Engine.Status?, store: Store) {
     val eval = status?.eval
     val extraUsed = eval?.extraUsedToday ?: (store.extraStartUsage(today) != null)
-    val weekUnlocked = eval?.weekUnlocked ?: store.weekUnlocked(today)
+    val unlockedToday = eval?.unlockedToday ?: store.unlockedOn(today)
+    val weekAvailable = eval?.weekUnlockAvailable ?: store.weekUnlockAvailable(today)
+    val nextWeek = TimeRules.shortText(TimeRules.nextWeekStart(today))
 
     val (tenValue, tenColor, tenSub) = when {
         eval?.mode == Mode.EXTRA_ACTIVE -> Triple(
@@ -449,14 +451,10 @@ private fun StatusTiles(today: LocalDate, status: Engine.Status?, store: Store) 
         extraUsed -> Triple("오늘 사용함", Palette.Ink, "내일 다시 쓸 수 있어요")
         else -> Triple("오늘 사용 가능", Palette.Green, "하루 1회 · 자정에 초기화")
     }
-    val (weekValue, weekColor, weekSub) = if (weekUnlocked) {
-        Triple(
-            "해제 중", Palette.ClayText,
-            "${TimeRules.shortText(TimeRules.weekLastDay(today))} 24:00까지\n" +
-                "다음 사용: ${TimeRules.shortText(TimeRules.nextWeekStart(today))}",
-        )
-    } else {
-        Triple("사용 가능", Palette.Green, "주 1회 · 매주 월요일 초기화")
+    val (weekValue, weekColor, weekSub) = when {
+        unlockedToday -> Triple("오늘 해제 중", Palette.ClayText, "오늘 24:00까지\n다음 사용: $nextWeek")
+        !weekAvailable -> Triple("이번 주 사용함", Palette.Ink, "다음 사용: $nextWeek")
+        else -> Triple("사용 가능", Palette.Green, "주 1회 · 쓴 날 하루만 해제")
     }
 
     Row(

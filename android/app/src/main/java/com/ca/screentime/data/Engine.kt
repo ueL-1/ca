@@ -32,7 +32,8 @@ class Engine(context: Context) {
             usageMs = usage,
             limitMinutes = store.limitMinutes(day.dayOfWeek),
             extraStartUsageMs = store.extraStartUsage(day),
-            weekUnlocked = store.weekUnlocked(day),
+            unlockedToday = store.unlockedOn(day),
+            weekUnlockAvailable = store.weekUnlockAvailable(day),
         )
         return Status(day, eval, snap, active)
     }
