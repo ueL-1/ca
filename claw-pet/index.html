@@ -216,38 +216,38 @@ function ink(c,w=3){c.lineWidth=w;c.strokeStyle=C.line;c.lineCap='round';c.lineJ
 function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
 function limb(c,a,k,b,w){c.beginPath();c.moveTo(a[0],a[1]);c.quadraticCurveTo(k[0],k[1],b[0],b[1]);c.lineCap='round';c.lineJoin='round';c.strokeStyle=C.line;c.lineWidth=w+5;c.stroke();c.strokeStyle=C.body;c.lineWidth=w;c.stroke()}
 
-/* ---------- Clawd pixel rig ---------- */
-const K={b:'#d97757',d:'#b85d3f',h:'#ea9a7e',e:'#1f1a17'},LEGX=[-32,-16,8,24];
-function legsK(c,p,sk){const bot=-16+sk;c.fillStyle=K.b;LEGX.forEach((x,i)=>{let y1;
-  if(p.legs==='dangle')y1=bot+18+Math.sin(p.lp+i*1.7)*5;else y1=-(p.legs==='walk'?Math.max(0,Math.sin(p.lp+(i%2)*PI))*6:0);
-  if(y1>bot)c.fillRect(x,bot,8,y1-bot)})}
-function armK(c,p,s,sk){const a=s<0?p.aL:p.aR,o=s<0?p.oL:p.oR;c.save();c.translate(s*40,-36+sk);c.scale(s,1);c.rotate(-a*1.35+(o>.6?Math.sin(o*20)*.08:0));c.fillStyle=K.b;c.fillRect(-4,-6,18,12);c.fillStyle=K.d;c.fillRect(-4,3,18,3);c.restore()}
-function bodyK(c,p,sk){const t=-64+sk;c.fillStyle=K.b;c.fillRect(-40,t,80,48);c.fillStyle=K.d;c.fillRect(-40,t+42,80,6);c.fillStyle=K.h;c.fillRect(-40,t,80,4);
-  if(p.blush>.6){c.globalAlpha=Math.min(1,(p.blush-.6)*2.2);c.fillStyle='#ff9aa0';c.fillRect(-36,t+28,10,5);c.fillRect(26,t+28,10,5);c.globalAlpha=1}}
-function eyesK(c,p,sk){const t=-64+sk,e=p.eye;c.fillStyle=K.e;
-  for(const s of[-1,1]){const cx=s*20,x=cx-4+Math.round(p.lx)*4,y=t+8+Math.round(p.ly)*4,B=(a,b,w=4,h=4)=>c.fillRect(cx+a,t+b,w,h),L=s<0?-6:2;
-    switch(e){
-      case'sleep':B(-6,16,12,3);B(-6,13,3,3);B(3,13,3,3);break;
-      case'happy':B(-6,16);B(-2,12);B(2,16);break;
-      case'tight':B(L,8);B(-2,12);B(L,16);break;
-      case'dizzy':if(Math.sin(p.spin*1.5)>0){B(-6,8);B(2,8);B(-2,12);B(-6,16);B(2,16)}else{B(-2,8);B(-6,12);B(-2,12);B(2,12);B(-2,16)}break;
-      case'wide':c.fillRect(x-1,y-2,10,20);c.fillStyle='#fff';c.fillRect(x+1,y,3,3);c.fillStyle=K.e;break;
-      default:{const h=Math.max(3,16*(1-p.blink));c.fillRect(x,y+(16-h)/2,8,h);
-        if(e==='angry'){c.fillStyle=K.b;c.beginPath();if(s<0){c.moveTo(x-1,y-1);c.lineTo(x+9,y+7);c.lineTo(x+9,y-1)}else{c.moveTo(x+9,y-1);c.lineTo(x-1,y+7);c.lineTo(x-1,y-1)}c.fill();c.fillStyle=K.e}}}}}
-const off=document.createElement('canvas'),ox=off.getContext('2d',{willReadFrequently:true}),PAL=[[217,119,87],[184,93,63],[234,154,126],[31,26,23],[255,255,255],[255,154,160]];
+/* ---------- Clawd pixel sprite: 1 art pixel = 4 units, built from pixel maps ---------- */
+const K={b:'#d97757',d:'#b85d3f',h:'#ea9a7e',e:'#1f1a17',w:'#ffffff',p:'#ff9aa0'};
+const EYE={open:['ee','ee','ee','ee'],wide:['eee','ewe','eee','eee','eee'],sleep:['e..e','.ee.'],happy:['.ee.','e..e'],
+  tightL:['e.','.e','e.'],tightR:['.e','e.','.e'],angryL:['e.','ee','ee','ee'],angryR:['.e','ee','ee','ee'],dz1:['e.e','.e.','e.e'],dz2:['.e.','eee','.e.']};
+const ARM={down:[0,['bb','bb','dd']],out:[-1,['bbbb','dddd']],diag:[-3,['..bb','.bbd','bbd.']],up:[-5,['bb','bb','bb','bb','bd']]};
+const LEGX=[-8,-4,2,6];
+function sprite(p){
+  const px=[],put=(x,y,k)=>px.push([x,y,k]),map=(x,y,rows,flip)=>rows.forEach((r,j)=>{for(let i=0;i<r.length;i++){const k=r[flip?r.length-1-i:i];if(k!=='.')put(x+i,y+j,k)}});
+  const sk=p.legs==='tuck'?4:Math.round(p.sink/4),bot=-4+sk,hw=Math.round(10*p.sx),top=bot-Math.round(12*p.sy);
+  LEGX.forEach((x,i)=>{let y1=0;if(p.legs==='dangle')y1=bot+5+Math.round(Math.sin(p.lp+i*1.7));else if(p.legs==='walk'&&Math.sin(p.lp+(i%2)*PI)>.3)y1=-1;
+    for(let y=bot;y<y1;y++){put(x,y,'b');put(x+1,y,'b')}});
+  for(const s of[-1,1]){const a=s<0?p.aL:p.aR,o=s<0?p.oL:p.oR,[dy,rows]=ARM[a<-.1?'down':a<.4?'out':a<.9?'diag':'up'],w=rows[0].length;
+    map(s>0?hw:-hw-w,bot-6+dy-(o>.75?1:0),rows,s<0)}
+  for(let y=top;y<bot;y++)for(let x=-hw;x<hw;x++)put(x,y,y===top?'h':y===bot-1?'d':'b');
+  if(p.blush>.6){map(-hw+1,top+7,['pp']);map(hw-3,top+7,['pp'])}
+  const ex=Math.round(5*p.sx),lx=Math.round(p.lx),ly=Math.round(p.ly),e=p.eye;
+  for(const s of[-1,1]){let rows=EYE.open,oy=0;const L=s<0?'L':'R';
+    if(e==='wide'){rows=EYE.wide;oy=-1}else if(e==='sleep'){rows=EYE.sleep;oy=2}else if(e==='happy'){rows=EYE.happy;oy=1}
+    else if(e==='tight')rows=EYE['tight'+L];else if(e==='angry')rows=EYE['angry'+L];else if(e==='dizzy')rows=Math.sin(p.spin*1.5)>0?EYE.dz1:EYE.dz2;
+    else{const n=Math.max(1,Math.round(4*(1-p.blink)));rows=EYE.open.slice(0,n);oy=Math.floor((4-n)/2)}
+    const w=rows[0].length,m=e==='open'||e==='wide'||e==='angry',left=-ex-1-Math.floor((w-2)/2);
+    map((s<0?left:-left-w)+(m?lx:0),top+2+oy+(m?ly:0),rows)}
+  return px;
+}
 function drawPet(c,gx,gy,S,p){
-  const d=c.getTransform().a,cw=c.canvas.width/d,ch=c.canvas.height/d,q=4*S,top=p.pivot==='top';
-  const feet=top?p.y+GRAB*p.sy*Math.cos(p.rot):p.y,k=1/(1+Math.max(0,-feet)/70);
-  c.save();c.translate(gx,gy);c.scale(S,S);ell(c,p.x-(top?Math.sin(p.rot)*GRAB:0),0,46*k,6.5*k);c.fillStyle=`rgba(70,40,20,${(.2*k).toFixed(3)})`;c.fill();c.restore();
-  const W=Math.ceil(cw/q),H=Math.ceil(ch/q);if(off.width!==W||off.height!==H){off.width=W;off.height=H}
-  const sk=p.legs==='tuck'?14:p.sink,T=()=>{ox.setTransform(1/q,0,0,1/q,0,0);ox.clearRect(0,0,cw,ch);ox.translate(gx,gy);ox.scale(S,S);ox.translate(p.x,p.y);ox.rotate(p.rot);ox.scale(p.sx,p.sy);if(top)ox.translate(0,GRAB)};
-  T();legsK(ox,p,sk);armK(ox,p,-1,sk);armK(ox,p,1,sk);bodyK(ox,p,sk);const im=ox.getImageData(0,0,W,H),a=im.data;
-  T();eyesK(ox,p,sk);const v=ox.getImageData(0,0,W,H).data;
-  for(let n=0;n<a.length;n+=4){const s=v[n+3]>=128?v:a;if(s[n+3]<128){a[n+3]=0;continue}a[n+3]=255;let b=0,m=1e9;
-    for(let j=0;j<PAL.length;j++){const Q=PAL[j],e=(s[n]-Q[0])**2+(s[n+1]-Q[1])**2+(s[n+2]-Q[2])**2;if(e<m){m=e;b=j}}
-    a[n]=PAL[b][0];a[n+1]=PAL[b][1];a[n+2]=PAL[b][2]}
-  ox.putImageData(im,0,0);
-  c.save();c.imageSmoothingEnabled=false;c.drawImage(off,0,0,W*q,H*q);c.restore();
+  const q=4*S,top=p.pivot==='top',feet=top?p.y+GRAB*p.sy*Math.cos(p.rot):p.y,k=1/(1+Math.max(0,-feet)/70);
+  const ox=gx+Math.round(p.x/4)*q,oy=gy+(Math.round(p.y/4)+(top?15:0))*q,piv=top?-15:0,sn=Math.abs(p.rot)<.15?0:Math.sin(p.rot);
+  const R=(X,Y,w,h)=>{const x0=Math.round(X),y0=Math.round(Y);c.fillRect(x0,y0,Math.round(X+w)-x0,Math.round(Y+h)-y0)};
+  const sw=Math.round(11*k),sx=Math.round(-(top?sn*15:0));
+  c.fillStyle=`rgba(70,40,20,${(.2*k).toFixed(3)})`;R(ox+(sx-sw)*q,gy-q,2*sw*q,q);R(ox+(sx-sw+2)*q,gy,(2*sw-4)*q,q);
+  let col='';
+  for(const[x,y,kk]of sprite(p)){if(kk!==col){col=kk;c.fillStyle=K[kk]}R(ox+(x+Math.round(-sn*(y-piv)))*q,oy+y*q,q,q)}
 }
 
 /* ---------- effects ---------- */
@@ -290,9 +290,9 @@ function follow(p,dx,dy,t,reach){
 }
 const P={
   idle(t){const b=Math.sin(t*2.4),[lx,ly]=lookAround(t),u=t%4.4,sn=u>3.7?Math.abs(Math.sin((u-3.7)/.7*PI*2)):0;
-    return pose({sy:1+.025*b,sx:1-.018*b,sink:-b,blink:blinkF(t),lx,ly,stalk:.07*Math.sin(t*1.3)+lx*.08,aL:.22+.03*b,aR:.22+.03*b+sn*.18,oR:.15+sn*.65})},
+    return pose({sy:1+.05*b,sx:1-.018*b,sink:-b,blink:blinkF(t),lx,ly,stalk:.07*Math.sin(t*1.3)+lx*.08,aL:.22+.03*b,aR:.22+.03*b+sn*.18,oR:.15+sn*.65})},
   walk(t,dir){const lp=t*13;return pose({legs:'walk',lp,sink:1.6*Math.abs(Math.sin(lp)),rot:dir*.05,lx:dir*.85,ly:.05,stalk:-dir*.14+.04*Math.sin(lp*2),aL:.3+.08*Math.sin(lp),aR:.3+.08*Math.sin(lp+PI),oL:.25,oR:.25,mouth:'cat',blink:blinkF(t)})},
-  sleep(t){const b=Math.sin(t*1.5);return pose({legs:'tuck',sink:9,sy:1+.03*b,sx:1-.022*b,eye:'sleep',droop:.85,aL:-.35,aR:-.35,oL:0,oR:0,mouth:'o',mo:.65+.3*(b*.5+.5),blush:.65,stalk:.03*b})},
+  sleep(t){const b=Math.sin(t*1.5);return pose({legs:'tuck',sink:9,sy:1+.05*b,sx:1-.022*b,eye:'sleep',droop:.85,aL:-.35,aR:-.35,oL:0,oR:0,mouth:'o',mo:.65+.3*(b*.5+.5),blush:.65,stalk:.03*b})},
   drag(t,a){return pose({pivot:'top',rot:a,sx:.95,sy:1.07,legs:'dangle',lp:t*16,aL:.82+.12*Math.sin(t*9),aR:.82+.12*Math.sin(t*9+1.6),oL:.5+.5*Math.sin(t*13),oR:.5+.5*Math.sin(t*13+2),eye:'wide',ly:.55,lx:-a*.8,mouth:'wavy',blush:.3,stalk:-a*.5,droop:.3})},
   fall(t,a=0){return pose({legs:'dangle',lp:t*20,aL:.92,aR:.92,oL:.85,oR:.85,eye:'wide',ly:.7,mouth:'o',mo:1.25,sx:.93,sy:1.09,rot:a+.05*Math.sin(t*22),stalk:.12*Math.sin(t*9)})},
   land(w,k,dz){const q=Math.exp(-w*6)*Math.cos(w*21),sq=k*q,up=Math.max(0,q)*k;
