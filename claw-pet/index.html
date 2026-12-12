@@ -116,7 +116,6 @@ a.st:hover{border-color:var(--ink)}
       <div class="icons"><div class="ic">사진</div><div class="ic m">음악</div></div>
       <div class="task" id="task"><b></b><span></span><span></span><span></span></div>
       <canvas id="dc" role="img" aria-label="휴대폰 화면 위를 돌아다니는 클로. 집어서 옮길 수 있어요."></canvas>
-      <div class="chip" id="chip">상태 · 걷는 중</div>
     </div>
     <div class="side">
     <div class="ctrl" id="ctrl">
@@ -169,7 +168,7 @@ a.st:hover{border-color:var(--ink)}
       <article class="card" data-k="excited" id="excited"><canvas role="img" aria-label="신남 애니메이션"></canvas><h3>신남 <code>excited</code></h3><p>오래 쓰다듬어 주면 깡총깡총 뛰며 만세.</p></article>
       <article class="card" data-k="yawn" id="yawn"><canvas role="img" aria-label="하품 애니메이션"></canvas><h3>하품 <code>yawn</code></h3><p>잠들기 전 기지개 켜고 꾸벅꾸벅 졸아요.</p></article>
       <article class="card" data-k="angry" id="angry"><canvas role="img" aria-label="화남 애니메이션"></canvas><h3>화남 <code>angry</code></h3><p>짧은 시간에 여러 번 누르면 팔을 치켜들고 김을 뿜어요.</p></article>
-      <article class="card" data-k="look" id="look"><canvas role="img" aria-label="시선 따라가기 애니메이션"></canvas><h3>시선 따라가기 <code>look</code></h3><p>손가락을 눈으로 쫓고, 가까이 오면 팔을 뻗어요. 카드를 눌러 움직여 보세요.</p></article>
+      <article class="card" data-k="look" id="look"><canvas role="img" aria-label="시선 따라가기 애니메이션"></canvas><h3>시선 따라가기 <code>look</code></h3><p>움직이는 대상을 눈으로 쫓고, 가까이 오면 팔을 뻗어요.</p></article>
     </div>
   </div>
 </section>
@@ -187,7 +186,6 @@ a.st:hover{border-color:var(--ink)}
         <div class="chain"><span class="st k">탭</span><i>→</i><a class="st" href="#poke">깜짝</a><i>→</i><a class="st" href="#idle">기본</a></div>
         <div class="chain"><span class="st k">2초 안에 4번 탭</span><i>→</i><a class="st" href="#angry">화남</a><i>→</i><a class="st" href="#idle">기본</a></div>
         <div class="chain"><span class="st k">머리 위 좌우로 문지르기</span><i>→</i><a class="st" href="#pet">쓰다듬기</a><i>→</i><span class="st k">3초 넘게</span><i>→</i><a class="st" href="#excited">신남</a></div>
-        <div class="chain"><span class="st k">손가락 가까이</span><i>→</i><a class="st" href="#look">시선 따라가기</a></div>
       </div>
       <div class="row">
         <h3>끌어서 옮길 때</h3>
@@ -225,10 +223,9 @@ function legsK(c,p,sk){const bot=-16+sk;c.fillStyle=K.b;LEGX.forEach((x,i)=>{let
   if(y1>bot)c.fillRect(x,bot,8,y1-bot)})}
 function armK(c,p,s,sk){const a=s<0?p.aL:p.aR,o=s<0?p.oL:p.oR;c.save();c.translate(s*40,-36+sk);c.scale(s,1);c.rotate(-a*1.35+(o>.6?Math.sin(o*20)*.08:0));c.fillStyle=K.b;c.fillRect(-4,-6,18,12);c.fillStyle=K.d;c.fillRect(-4,3,18,3);c.restore()}
 function bodyK(c,p,sk){const t=-64+sk;c.fillStyle=K.b;c.fillRect(-40,t,80,48);c.fillStyle=K.d;c.fillRect(-40,t+42,80,6);c.fillStyle=K.h;c.fillRect(-40,t,80,4);
-  if(p.blush>.6){c.globalAlpha=Math.min(1,(p.blush-.6)*2.2);c.fillStyle='#ff9aa0';c.fillRect(-36,t+28,10,5);c.fillRect(26,t+28,10,5);c.globalAlpha=1}
-  if(p.mouth==='o'||p.mouth==='open'){const m=p.mo,o=p.mouth==='o',w=(o?6:10)*m,h=o?5*m:5+8*m;c.fillStyle=K.e;c.fillRect(-w/2,t+29,w,h)}}
+  if(p.blush>.6){c.globalAlpha=Math.min(1,(p.blush-.6)*2.2);c.fillStyle='#ff9aa0';c.fillRect(-36,t+28,10,5);c.fillRect(26,t+28,10,5);c.globalAlpha=1}}
 function eyesK(c,p,sk){const t=-64+sk,e=p.eye;c.fillStyle=K.e;
-  for(const s of[-1,1]){const cx=s*20,x=cx-4+p.lx*3,y=t+8+p.ly*3,B=(a,b,w=4,h=4)=>c.fillRect(cx+a,t+b,w,h),L=s<0?-6:2;
+  for(const s of[-1,1]){const cx=s*20,x=cx-4+Math.round(p.lx)*4,y=t+8+Math.round(p.ly)*4,B=(a,b,w=4,h=4)=>c.fillRect(cx+a,t+b,w,h),L=s<0?-6:2;
     switch(e){
       case'sleep':B(-6,16,12,3);B(-6,13,3,3);B(3,13,3,3);break;
       case'happy':B(-6,16);B(-2,12);B(2,16);break;
@@ -237,14 +234,20 @@ function eyesK(c,p,sk){const t=-64+sk,e=p.eye;c.fillStyle=K.e;
       case'wide':c.fillRect(x-1,y-2,10,20);c.fillStyle='#fff';c.fillRect(x+1,y,3,3);c.fillStyle=K.e;break;
       default:{const h=Math.max(3,16*(1-p.blink));c.fillRect(x,y+(16-h)/2,8,h);
         if(e==='angry'){c.fillStyle=K.b;c.beginPath();if(s<0){c.moveTo(x-1,y-1);c.lineTo(x+9,y+7);c.lineTo(x+9,y-1)}else{c.moveTo(x+9,y-1);c.lineTo(x-1,y+7);c.lineTo(x-1,y-1)}c.fill();c.fillStyle=K.e}}}}}
+const off=document.createElement('canvas'),ox=off.getContext('2d',{willReadFrequently:true}),PAL=[[217,119,87],[184,93,63],[234,154,126],[31,26,23],[255,255,255],[255,154,160]];
 function drawPet(c,gx,gy,S,p){
-  c.save();c.translate(gx,gy);c.scale(S,S);
-  const top=p.pivot==='top',feet=top?p.y+GRAB*p.sy*Math.cos(p.rot):p.y,k=1/(1+Math.max(0,-feet)/70);
-  ell(c,p.x-(top?Math.sin(p.rot)*GRAB:0),0,46*k,6.5*k);c.fillStyle=`rgba(70,40,20,${(.2*k).toFixed(3)})`;c.fill();
-  c.translate(p.x,p.y);c.rotate(p.rot);c.scale(p.sx,p.sy);if(top)c.translate(0,GRAB);
-  const sk=p.legs==='tuck'?14:p.sink;
-  legsK(c,p,sk);armK(c,p,-1,sk);armK(c,p,1,sk);bodyK(c,p,sk);if(p.mid)p.mid(c);eyesK(c,p,sk);
-  c.restore();
+  const d=c.getTransform().a,cw=c.canvas.width/d,ch=c.canvas.height/d,q=4*S,top=p.pivot==='top';
+  const feet=top?p.y+GRAB*p.sy*Math.cos(p.rot):p.y,k=1/(1+Math.max(0,-feet)/70);
+  c.save();c.translate(gx,gy);c.scale(S,S);ell(c,p.x-(top?Math.sin(p.rot)*GRAB:0),0,46*k,6.5*k);c.fillStyle=`rgba(70,40,20,${(.2*k).toFixed(3)})`;c.fill();c.restore();
+  const W=Math.ceil(cw/q),H=Math.ceil(ch/q);if(off.width!==W||off.height!==H){off.width=W;off.height=H}
+  const sk=p.legs==='tuck'?14:p.sink,T=()=>{ox.setTransform(1/q,0,0,1/q,0,0);ox.clearRect(0,0,cw,ch);ox.translate(gx,gy);ox.scale(S,S);ox.translate(p.x,p.y);ox.rotate(p.rot);ox.scale(p.sx,p.sy);if(top)ox.translate(0,GRAB)};
+  T();legsK(ox,p,sk);armK(ox,p,-1,sk);armK(ox,p,1,sk);bodyK(ox,p,sk);const im=ox.getImageData(0,0,W,H),a=im.data;
+  T();eyesK(ox,p,sk);const v=ox.getImageData(0,0,W,H).data;
+  for(let n=0;n<a.length;n+=4){const s=v[n+3]>=128?v:a;if(s[n+3]<128){a[n+3]=0;continue}a[n+3]=255;let b=0,m=1e9;
+    for(let j=0;j<PAL.length;j++){const Q=PAL[j],e=(s[n]-Q[0])**2+(s[n+1]-Q[1])**2+(s[n+2]-Q[2])**2;if(e<m){m=e;b=j}}
+    a[n]=PAL[b][0];a[n+1]=PAL[b][1];a[n+2]=PAL[b][2]}
+  ox.putImageData(im,0,0);
+  c.save();c.imageSmoothingEnabled=false;c.drawImage(off,0,0,W*q,H*q);c.restore();
 }
 
 /* ---------- effects ---------- */
@@ -290,12 +293,12 @@ const P={
     return pose({sy:1+.025*b,sx:1-.018*b,sink:-b,blink:blinkF(t),lx,ly,stalk:.07*Math.sin(t*1.3)+lx*.08,aL:.22+.03*b,aR:.22+.03*b+sn*.18,oR:.15+sn*.65})},
   walk(t,dir){const lp=t*13;return pose({legs:'walk',lp,sink:1.6*Math.abs(Math.sin(lp)),rot:dir*.05,lx:dir*.85,ly:.05,stalk:-dir*.14+.04*Math.sin(lp*2),aL:.3+.08*Math.sin(lp),aR:.3+.08*Math.sin(lp+PI),oL:.25,oR:.25,mouth:'cat',blink:blinkF(t)})},
   sleep(t){const b=Math.sin(t*1.5);return pose({legs:'tuck',sink:9,sy:1+.03*b,sx:1-.022*b,eye:'sleep',droop:.85,aL:-.35,aR:-.35,oL:0,oR:0,mouth:'o',mo:.65+.3*(b*.5+.5),blush:.65,stalk:.03*b})},
-  drag(t,a){return pose({pivot:'top',rot:a,sx:.95,sy:1.07,legs:'dangle',lp:t*16,aL:.82+.12*Math.sin(t*9),aR:.82+.12*Math.sin(t*9+1.6),oL:.5+.5*Math.sin(t*13),oR:.5+.5*Math.sin(t*13+2),eye:'wide',ly:.55,lx:-a*.8,mouth:'wavy',blush:.3,stalk:-a*.5,droop:.3,mid:c=>fist(c,0,-GRAB-1,.8)})},
+  drag(t,a){return pose({pivot:'top',rot:a,sx:.95,sy:1.07,legs:'dangle',lp:t*16,aL:.82+.12*Math.sin(t*9),aR:.82+.12*Math.sin(t*9+1.6),oL:.5+.5*Math.sin(t*13),oR:.5+.5*Math.sin(t*13+2),eye:'wide',ly:.55,lx:-a*.8,mouth:'wavy',blush:.3,stalk:-a*.5,droop:.3})},
   fall(t,a=0){return pose({legs:'dangle',lp:t*20,aL:.92,aR:.92,oL:.85,oR:.85,eye:'wide',ly:.7,mouth:'o',mo:1.25,sx:.93,sy:1.09,rot:a+.05*Math.sin(t*22),stalk:.12*Math.sin(t*9)})},
   land(w,k,dz){const q=Math.exp(-w*6)*Math.cos(w*21),sq=k*q,up=Math.max(0,q)*k;
     return pose({sy:1-.3*sq,sx:1+.24*sq,sink:Math.max(0,sq)*12,eye:w<.45?'tight':(dz?'dizzy':'open'),spin:w*9,mouth:w<.45||dz?'wavy':'smile',aL:.22+.4*up,aR:.22+.4*up,oL:.3,oR:.3,stalk:.25*Math.sin(w*14)*Math.exp(-w*3)})},
   dizzy(t){return pose({eye:'dizzy',spin:t*9,mouth:'wavy',rot:.08*Math.sin(t*4.5),stalk:.22*Math.sin(t*4.5+.8),aL:.15,aR:.15,oL:.4,oR:.4,blush:.2})},
-  pet(t,hand){const s=Math.sin(t*5.5);return pose({eye:'happy',blush:1,mouth:'grin',mo:.9,rot:.06*Math.sin(t*5.5-.6),sy:.975+.02*Math.sin(t*11),sx:1.02,sink:1,aL:.45+.1*s,aR:.45-.1*s,oL:.35,oR:.35,stalk:.2*Math.sin(t*5.5-.9),droop:.3,mid:hand?c=>palm(c,13*s,-64):null})},
+  pet(t,hand){const s=Math.sin(t*5.5);return pose({eye:'happy',blush:1,mouth:'grin',mo:.9,rot:.06*Math.sin(t*5.5-.6),sy:.975+.02*Math.sin(t*11),sx:1.02,sink:1,aL:.45+.1*s,aR:.45-.1*s,oL:.35,oR:.35,stalk:.2*Math.sin(t*5.5-.9),droop:.3})},
   poke(w){
     if(w<.5){const j=w/.5,h=Math.sin(j*PI);return pose({y:-h*28,sy:1+.12*h,sx:1-.08*h,eye:'wide',ly:-.2,aL:.95,aR:.95,oL:1,oR:1,mouth:'o',mo:1.3,legs:'dangle',lp:w*30,stalk:.15*Math.sin(w*30)})}
     const v=w-.5,q=Math.exp(-v*9)*Math.cos(v*26),a=lerp(.95,.28,ease(v/.5));
@@ -322,14 +325,14 @@ const ANIM={
     p.x=x;return{p,fx:mv?c=>walkDust(c,t,x,dir):null}},
   sleep:t=>({p:P.sleep(t),fx:c=>zzz(c,t,34,-56)}),
   drag:(t,dt,st)=>{const cx=50*Math.sin(t*1.6),cy=-104+9*Math.sin(t*3.2);swing(st,80*Math.cos(t*1.6),dt,160);
-    const p=P.drag(t,st.a);p.x=cx;p.y=cy;return{p,fx:c=>sweat(c,cx+38,cy+12)}},
+    const p=P.drag(t,st.a);p.x=cx;p.y=cy;return{p,fx:c=>{fist(c,cx,cy,.8);sweat(c,cx+38,cy+12)}}},
   fall:t=>{const u=t%3.6;
     if(u<.6){const k=u/.6,y=-190+190*k*k,p=P.fall(t);p.y=y;return{p,fx:c=>{speedLines(c,0,y-80);sweat(c,42,y-60)}}}
     const w=u-.6;
     if(w<1)return{p:P.land(w,1,true),fx:c=>{dust(c,w*1.5,0);if(w>.45)stars(c,t,0,-80)}};
     if(w<2.2)return{p:P.dizzy(t),fx:c=>stars(c,t,0,-80)};
     const v=w-2.2,p=P.idle(t);p.stalk+=.3*Math.sin(v*28)*Math.exp(-v*4);if(v<.3)p.eye='tight';return{p}},
-  pet:t=>({p:P.pet(t,true),fx:c=>hearts(c,t,0,-90)}),
+  pet:t=>({p:P.pet(t),fx:c=>{hearts(c,t,0,-90);palm(c,13*Math.sin(t*5.5),-64)}}),
   poke:t=>{const u=t%2.8;
     if(u<.6){const k=ease(u/.6);return{p:P.idle(t),fx:c=>arrow(c,lerp(72,20,k),lerp(-112,-40,k))}}
     const w=u-.6,p=P.poke(w),py=p.y,m=Math.min(w,.5);
@@ -356,8 +359,6 @@ const byCv=new Map(cards.map(cd=>[cd.cv,cd]));
 const cardRO=new ResizeObserver(es=>{for(const e of es){const cd=byCv.get(e.target);cd.w=cd.cv.clientWidth;cd.h=cd.cv.clientHeight;cd.d=DPR();cd.cv.width=Math.round(cd.w*cd.d);cd.cv.height=Math.round(cd.h*cd.d);drawCard(cd,0)}});
 const cardIO=new IntersectionObserver(es=>{for(const e of es)byCv.get(e.target).vis=e.isIntersecting},{rootMargin:'80px'});
 for(const cd of cards){cardRO.observe(cd.cv);cardIO.observe(cd.cv)}
-const lk=cards.find(cd=>cd.k==='look');
-if(lk){lk.cv.style.touchAction='none';lk.cv.addEventListener('pointermove',e=>{lk.ptr=[(e.offsetX-lk.w/2)/lk.S,(e.offsetY-lk.gy)/lk.S]});lk.cv.addEventListener('pointerleave',()=>{lk.ptr=null})}
 function drawCard(cd,dt){
   if(!cd.w)return;cd.t+=dt;
   const c=cd.ctx,w=cd.w,h=cd.h,S=Math.min(w/230,h/155),gy=h*.8;cd.S=S;cd.gy=gy;
@@ -369,14 +370,13 @@ function drawCard(cd,dt){
 }
 
 /* ---------- desktop playground ---------- */
-const desk=document.getElementById('desk'),dc=document.getElementById('dc'),dctx=dc.getContext('2d'),win=document.getElementById('win'),chip=document.getElementById('chip');
+const desk=document.getElementById('desk'),dc=document.getElementById('dc'),dctx=dc.getContext('2d'),win=document.getElementById('win');
 let DW=0,DH=0,DD=1,DS=.8,DT=0,plats=[],lastAct=0,calm=reduce,clicks=[];
 const rub={dir:0,lastX:0,flips:[],last:-9};
 const ptr={x:0,y:0,in:false,down:false,moved:false,sx:0,sy:0,hist:[]};
 const pet={x:-80,y:0,vx:0,vy:0,st:'idle',t:0,dur:2,dir:1,tx:0,plat:0,sw:{a:0,v:0},ax:0,ay:0,vxs:0,k:1,dz:false,next:'idle',greet:false,cx:0,cy:-36,init:false};
-const NAMES={idle:'기본',walk:'걷는 중',sleep:'자는 중 · 누르면 깨요',drag:'끌려가는 중',fall:'떨어지는 중',land:'착지',dizzy:'어질어질',pet:'쓰다듬 받는 중',poke:'깜짝!',wave:'인사',excited:'신남',yawn:'하품',angry:'화남 · 그만 눌러요'};
 const nowS=()=>performance.now()/1000;
-function go(st,o={}){pet.st=st;pet.t=0;Object.assign(pet,o);chip.textContent='상태 · '+NAMES[st]}
+function go(st,o={}){pet.st=st;pet.t=0;Object.assign(pet,o)}
 function groundBelow(x,y){let g=plats[0].y;for(const p of plats)if(x>=p.x0&&x<=p.x1&&p.y>=y-1&&p.y<g)g=p.y;return g}
 function layout(){
   DW=dc.clientWidth;DH=dc.clientHeight;DD=DPR();dc.width=Math.round(DW*DD);dc.height=Math.round(DH*DD);DS=clamp(DW/360,.5,.85);
@@ -425,7 +425,7 @@ function update(dt){
 }
 function deskPose(){
   const S=DS,t=pet.t,T=DT;let p,fx=null,gx=pet.x,gy=pet.y;
-  const near=()=>ptr.in&&!ptr.down;
+  const near=()=>false;
   const look=(q,reach)=>{if(near())follow(q,(ptr.x-gx)/S-q.x,(ptr.y-gy)/S-q.y+48,T,reach);return q};
   switch(pet.st){
     case'walk':p=P.walk(T,pet.dir);if(near()&&Math.hypot(ptr.x-gx,ptr.y-gy)<220*S)look(p,false);fx=c=>walkDust(c,T,0,pet.dir);break;
@@ -466,7 +466,7 @@ dc.addEventListener('pointermove',e=>{const[x,y]=pos(e),n=performance.now();ptr.
     if(pet.st==='drag')return;
     if(!ptr.moved&&Math.hypot(x-ptr.sx,y-ptr.sy)>6){ptr.moved=true;clearTimeout(ptr.lpT)}
     if(ptr.moved){rubStep(x);if(pet.st!=='pet'&&!hit(x,y,1.25))startDrag()}return}
-  const h=hit(x,y);dc.style.cursor=h?'grab':'default';if(h)rubStep(x);else rub.lastX=x});
+  dc.style.cursor=hit(x,y)?'grab':'default'});
 function release(){if(!ptr.down)return;ptr.down=false;clearTimeout(ptr.lpT);dc.style.cursor='grab';
   if(pet.st==='drag'){const h=ptr.hist,a=h[0],b=h[h.length-1],sp=Math.max(16,b[2]-a[2])/1000,fresh=performance.now()-b[2]<90;
     const vx=fresh?clamp((b[0]-a[0])/sp,-2400,2400):0,vy=fresh?clamp((b[1]-a[1])/sp,-2400,2400):0;
