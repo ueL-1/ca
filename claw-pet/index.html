@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>클로 모바일 펫</title>
+<meta name="claude:search" content="모바일 펫 앱 캐릭터 ‘클로(Clawd)’의 애니메이션 샘플 페이지. 주황색 픽셀 캐릭터가 기본, 걷기, 잠자기, 집어 들기, 떨어지기, 쓰다듬기, 깜짝, 인사, 신남, 하품, 화남, 시선 따라가기 12가지 동작을 카드로 보여준다. 휴대폰 화면 미리보기에서 손가락으로 집어 들고 던지고 문질러 볼 수 있다. 다마고치나 데스크탑 마스코트 같은 화면 위 펫.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0b1a1f);--ink:light-dark(#13252b,#e8f1f0);--mute:light-dark(#4d6267,#a2b5b7);
+  --sea:light-dark(#0d6b77,#083b43);--card:light-dark(#ffffff,#10252b);--line:light-dark(#dde6e6,#1f373d);
+  --coral:#ff5a3c;--sand:light-dark(#f6e3b9,#2e271d);--chip:light-dark(#ffffff,#16302f);
+  --w-sky1:light-dark(#5ec2dc,#0c2238);--w-sky2:light-dark(#d4f1f2,#23506a);--w-sun:light-dark(#ffe08a,#f2efd2);
+  --w-cloud:light-dark(rgba(255,255,255,.85),rgba(255,255,255,.07));--w-star:light-dark(rgba(255,255,255,0),rgba(255,255,255,.85));
+  --w-sea1:light-dark(#2fa3bb,#123c55);--w-sea2:light-dark(#1d8099,#0b2b40);--w-foam:light-dark(rgba(255,255,255,.6),rgba(255,255,255,.16));
+  --w-sand:light-dark(#f2d79f,#5a4a33);--w-sand2:light-dark(#e8c684,#4a3c29);
+}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Jua,"Noto Sans KR",system-ui,sans-serif;font-weight:400;line-height:1.05;margin:0}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--sea);color:#fff}
+.hero h1{font-size:clamp(36px,5vw,52px)}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:10px 40px;margin-bottom:22px}
+.head p{max-width:60ch;margin:0;color:#d8f0f1;font-size:17px}
+.stagewrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px 48px;align-items:center}
+@media(max-width:760px){.stagewrap{grid-template-columns:minmax(0,1fr)}}
+.tips{flex-direction:column}
+.desk{position:relative;width:310px;max-width:100%;aspect-ratio:9/18.5;margin:0 auto;border-radius:44px;overflow:hidden;border:11px solid #0f1719;box-shadow:0 22px 44px rgba(0,0,0,.3);background:var(--w-sky2)}
+.wall{position:absolute;inset:0;width:100%;height:100%}
+.win{position:absolute;left:8%;top:15%;width:62%;height:21%;background:light-dark(#fbfcfc,#1b2c31);color:var(--ink);border-radius:20px;box-shadow:0 12px 26px rgba(0,30,40,.28);overflow:hidden}
+.tb{height:30px;background:light-dark(#e8eef0,#243a40);display:flex;align-items:center;gap:6px;padding:0 10px;font-size:13px;color:var(--mute)}
+.tb i{width:10px;height:10px;border-radius:50%;background:light-dark(#c8d3d6,#3e555b)}
+.tb span{margin-left:6px}
+.wb{padding:12px 14px;display:grid;gap:7px;font-size:14px}
+.wb b{display:block;height:8px;border-radius:4px;background:light-dark(#dfe7e9,#2b4147)}
+.icons{position:absolute;right:5%;top:15%;display:grid;gap:14px;justify-items:center}
+.ic{width:56px;text-align:center;font-size:13px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.55)}
+.ic::before{content:"";display:block;width:40px;height:31px;margin:0 auto 4px;border-radius:5px 7px 6px 6px;background:linear-gradient(#ffd774,#f1ad35);box-shadow:inset 0 7px 0 rgba(255,255,255,.35),0 2px 4px rgba(0,0,0,.2)}
+.ic.m::before{background:linear-gradient(#8fe0c8,#3fae8f)}
+.task{position:absolute;left:10px;right:10px;bottom:12px;height:62px;border-radius:24px;justify-content:space-around;background:light-dark(rgba(244,249,249,.9),rgba(10,22,26,.9));display:flex;align-items:center;gap:9px;padding:0 14px}
+.task b{width:42px;height:42px;border-radius:12px;background:var(--coral)}
+.task span{width:42px;height:42px;border-radius:12px;background:light-dark(#cad7d9,#2c4248)}
+.sbar{position:absolute;left:0;right:0;top:0;height:34px;display:flex;justify-content:space-between;align-items:center;padding:0 26px;font-size:13px;font-weight:700;color:light-dark(#10282d,#e8f1f0)}
+#dc{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.chip{position:absolute;left:12px;top:40px;background:rgba(8,28,33,.78);color:#fff;font-size:14px;padding:6px 12px;border-radius:999px;pointer-events:none}
+.ctrl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:18px}
+.ctrl>span{font-size:15px;color:#cdebed;margin-right:4px}
+button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:999px;border:0;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.ctrl button{background:rgba(255,255,255,.14);color:#fff}
+.ctrl button:hover{background:rgba(255,255,255,.26)}
+.ctrl button.drop{background:var(--coral)}
+.tips{display:flex;flex-wrap:wrap;gap:6px 22px;margin:14px 0 0;padding:0;list-style:none;font-size:15px;color:#d8f0f1}
+.tips b{color:#fff}
+.bar{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px 24px;margin-bottom:22px}
+.bar h2,.flow h2{font-size:clamp(30px,3.6vw,42px)}
+.bar p{margin:8px 0 0;color:var(--mute);max-width:62ch}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.seg{display:flex;gap:4px;padding:4px;border-radius:999px;background:light-dark(#eef3f3,#152c32)}
+.seg button{background:transparent;color:var(--ink);min-height:40px}
+.seg button[aria-pressed=true]{background:var(--coral);color:#fff}
+.pl{background:var(--ink);color:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,264px),1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px 10px 16px}
+.card canvas{display:block;width:100%;aspect-ratio:5/4;border-radius:12px}
+.card h3{font-size:24px;margin:14px 6px 0;display:flex;align-items:baseline;gap:8px}
+.card code{font:13px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--mute)}
+.card p{margin:6px 6px 0;font-size:15px;color:var(--mute)}
+.flow{background:var(--sand)}
+.rows{display:grid;gap:22px;margin-top:22px}
+.row h3{font-size:22px;margin-bottom:10px}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px}
+.st{background:var(--chip);color:var(--ink);border-radius:999px;padding:7px 14px;font-size:15px;text-decoration:none;border:1px solid var(--line)}
+a.st:hover{border-color:var(--ink)}
+.st.k{background:var(--coral);color:#fff;border-color:transparent}
+.chain i{font-style:normal;color:var(--mute)}
+.note{margin:26px 0 0;color:var(--mute);font-size:15px;max-width:70ch}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="band hero">
+  <div class="wrap">
+    <div class="head">
+      <h1>클로 모바일 펫</h1>
+      <p>주황색 픽셀 친구 ‘클로(Clawd)’가 휴대폰 화면 위를 돌아다니는 펫 앱 샘플이에요. 화면 속 클로를 손가락이나 마우스로 직접 만져 보세요.</p>
+    </div>
+    <div class="stagewrap">
+    <div class="desk" id="desk">
+      <svg class="wall" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="gsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--w-sky1)"/><stop offset="1" style="stop-color:var(--w-sky2)"/></linearGradient>
+          <linearGradient id="gsea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--w-sea1)"/><stop offset="1" style="stop-color:var(--w-sea2)"/></linearGradient>
+        </defs>
+        <rect width="1200" height="640" fill="url(#gsky)"/>
+        <g style="fill:var(--w-star)"><circle cx="120" cy="60" r="2"/><circle cx="300" cy="120" r="1.6"/><circle cx="520" cy="50" r="2.2"/><circle cx="700" cy="140" r="1.5"/><circle cx="1080" cy="70" r="2"/><circle cx="1150" cy="200" r="1.6"/><circle cx="420" cy="220" r="1.4"/></g>
+        <circle cx="900" cy="170" r="64" style="fill:var(--w-sun)"/>
+        <g style="fill:var(--w-cloud)"><circle cx="180" cy="190" r="34"/><circle cx="225" cy="172" r="42"/><circle cx="275" cy="192" r="30"/><rect x="150" y="190" width="150" height="32" rx="16"/><circle cx="1010" cy="270" r="26"/><circle cx="1045" cy="256" r="32"/><circle cx="1085" cy="272" r="22"/><rect x="990" y="270" width="115" height="24" rx="12"/></g>
+        <rect y="372" width="1200" height="268" fill="url(#gsea)"/>
+        <path d="M0 410q60-12 120 0t120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0M40 452q60-12 120 0t120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0" style="fill:none;stroke:var(--w-foam);stroke-width:3;stroke-linecap:round"/>
+        <path d="M0 520C260 476 640 500 1200 462V640H0Z" style="fill:var(--w-sand)"/>
+        <path d="M0 560C320 530 760 548 1200 520V640H0Z" style="fill:var(--w-sand2)"/>
+      </svg>
+      <div class="sbar"><time id="clock"></time><span>●●●</span></div>
+      <div class="win" id="win">
+        <div class="tb"><span>메모</span></div>
+        <div class="wb"><span>오늘 할 일</span><b style="width:82%"></b><b style="width:64%"></b><b style="width:74%"></b><b style="width:40%"></b></div>
+      </div>
+      <div class="icons"><div class="ic">사진</div><div class="ic m">음악</div></div>
+      <div class="task" id="task"><b></b><span></span><span></span><span></span></div>
+      <canvas id="dc" role="img" aria-label="휴대폰 화면 위를 돌아다니는 클로. 집어서 옮길 수 있어요."></canvas>
+      <div class="chip" id="chip">상태 · 걷는 중</div>
+    </div>
+    <div class="side">
+    <div class="ctrl" id="ctrl">
+      <span>바로 보기</span>
+      <button data-s="idle">기본</button>
+      <button data-s="walk">걷기</button>
+      <button data-s="sleep">잠자기</button>
+      <button data-s="wave">인사</button>
+      <button data-s="excited">신남</button>
+      <button data-s="yawn">하품</button>
+      <button data-s="angry">화남</button>
+      <button data-s="drop" class="drop">위에서 떨어뜨리기</button>
+    </div>
+    <ul class="tips">
+      <li><b>집어 들기</b> 길게 누르거나 바깥으로 끌면 대롱대롱</li>
+      <li><b>던지기</b> 들고 있다가 휙 놓으면 날아가요</li>
+      <li><b>쓰다듬기</b> 클로 위에서 손가락을 좌우로</li>
+      <li><b>탭</b> 깜짝 놀라요 · 연타하면 화나요</li>
+    </ul>
+    </div>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="samples">
+  <div class="wrap">
+    <div class="bar">
+      <div>
+        <h2>애니메이션 12종</h2>
+        <p>카드 하나가 앱의 상태 하나예요. 이름 옆 영문은 코드에서 쓸 상태 이름입니다.</p>
+      </div>
+      <div class="tools">
+        <div class="seg" role="group" aria-label="재생 속도">
+          <button id="sp05" data-v="0.5" aria-pressed="false">0.5배</button>
+          <button id="sp1" data-v="1" aria-pressed="true">1배</button>
+          <button id="sp2" data-v="2" aria-pressed="false">2배</button>
+        </div>
+        <button id="play" class="pl">일시정지</button>
+      </div>
+    </div>
+    <div class="grid" id="grid">
+      <article class="card" data-k="idle" id="idle"><canvas role="img" aria-label="기본 애니메이션"></canvas><h3>기본 <code>idle</code></h3><p>숨 쉬고 눈을 깜빡이며 두리번거려요. 가끔 팔을 까딱.</p></article>
+      <article class="card" data-k="walk" id="walk"><canvas role="img" aria-label="걷기 애니메이션"></canvas><h3>걷기 <code>walk</code></h3><p>네 다리로 총총 화면 아래를 오가요. 끝에 닿으면 두리번.</p></article>
+      <article class="card" data-k="sleep" id="sleep"><canvas role="img" aria-label="잠자기 애니메이션"></canvas><h3>잠자기 <code>sleep</code></h3><p>한동안 아무도 안 놀아 주면 몸을 낮추고 새근새근 잠들어요.</p></article>
+      <article class="card" data-k="drag" id="drag"><canvas role="img" aria-label="끌어서 이동 애니메이션"></canvas><h3>끌어서 이동 <code>drag</code></h3><p>잡힌 채 대롱대롱. 움직이는 반대쪽으로 흔들리고 다리를 버둥거려요.</p></article>
+      <article class="card" data-k="fall" id="fall"><canvas role="img" aria-label="떨어지기와 착지 애니메이션"></canvas><h3>떨어지기·착지 <code>fall</code></h3><p>공중에서 놓으면 떨어져 철퍼덕. 세게 던지면 어질어질해요.</p></article>
+      <article class="card" data-k="pet" id="pet"><canvas role="img" aria-label="쓰다듬기 애니메이션"></canvas><h3>쓰다듬기 <code>pet</code></h3><p>머리 위를 좌우로 문지르면 눈웃음 짓고 하트가 퐁퐁.</p></article>
+      <article class="card" data-k="poke" id="poke"><canvas role="img" aria-label="깜짝 놀람 애니메이션"></canvas><h3>깜짝 <code>poke</code></h3><p>탭하면 펄쩍 뛰며 놀라요. 자고 있을 때 누르면 이걸로 깨요.</p></article>
+      <article class="card" data-k="wave" id="wave"><canvas role="img" aria-label="인사 애니메이션"></canvas><h3>인사 <code>wave</code></h3><p>처음 화면에 들어올 때 팔을 흔들며 인사해요.</p></article>
+      <article class="card" data-k="excited" id="excited"><canvas role="img" aria-label="신남 애니메이션"></canvas><h3>신남 <code>excited</code></h3><p>오래 쓰다듬어 주면 깡총깡총 뛰며 만세.</p></article>
+      <article class="card" data-k="yawn" id="yawn"><canvas role="img" aria-label="하품 애니메이션"></canvas><h3>하품 <code>yawn</code></h3><p>잠들기 전 기지개 켜고 꾸벅꾸벅 졸아요.</p></article>
+      <article class="card" data-k="angry" id="angry"><canvas role="img" aria-label="화남 애니메이션"></canvas><h3>화남 <code>angry</code></h3><p>짧은 시간에 여러 번 누르면 팔을 치켜들고 김을 뿜어요.</p></article>
+      <article class="card" data-k="look" id="look"><canvas role="img" aria-label="시선 따라가기 애니메이션"></canvas><h3>시선 따라가기 <code>look</code></h3><p>손가락을 눈으로 쫓고, 가까이 오면 팔을 뻗어요. 카드를 눌러 움직여 보세요.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="band flow">
+  <div class="wrap">
+    <h2>동작이 이어지는 순서</h2>
+    <div class="rows">
+      <div class="row">
+        <h3>혼자 있을 때</h3>
+        <div class="chain"><a class="st" href="#wave">인사</a><i>→</i><a class="st" href="#idle">기본</a><i>→</i><a class="st" href="#walk">걷기</a><i>→</i><a class="st" href="#idle">기본</a><i>→</i><span class="st k">20초 넘게 그대로</span><i>→</i><a class="st" href="#yawn">하품</a><i>→</i><a class="st" href="#sleep">잠자기</a></div>
+      </div>
+      <div class="row">
+        <h3>내가 건드릴 때</h3>
+        <div class="chain"><span class="st k">탭</span><i>→</i><a class="st" href="#poke">깜짝</a><i>→</i><a class="st" href="#idle">기본</a></div>
+        <div class="chain"><span class="st k">2초 안에 4번 탭</span><i>→</i><a class="st" href="#angry">화남</a><i>→</i><a class="st" href="#idle">기본</a></div>
+        <div class="chain"><span class="st k">머리 위 좌우로 문지르기</span><i>→</i><a class="st" href="#pet">쓰다듬기</a><i>→</i><span class="st k">3초 넘게</span><i>→</i><a class="st" href="#excited">신남</a></div>
+        <div class="chain"><span class="st k">손가락 가까이</span><i>→</i><a class="st" href="#look">시선 따라가기</a></div>
+      </div>
+      <div class="row">
+        <h3>끌어서 옮길 때</h3>
+        <div class="chain"><span class="st k">길게 누르기·끌기</span><i>→</i><a class="st" href="#drag">끌어서 이동</a><i>→</i><span class="st k">놓기</span><i>→</i><a class="st" href="#fall">떨어지기·착지</a><i>→</i><a class="st" href="#idle">기본</a></div>
+        <div class="chain"><span class="st k">세게 던지기</span><i>→</i><a class="st" href="#fall">떨어지기·착지</a><i>→</i><span class="st">어질어질</span><i>→</i><a class="st" href="#idle">기본</a></div>
+      </div>
+    </div>
+    <p class="note">모든 동작은 이미지 없이 하나의 캔버스 리그(몸통·눈·팔·다리 값)로 그려요. 실제 앱에서는 같은 코드를 앱 화면 위 오버레이 캔버스에 올리면 됩니다.</p>
+  </div>
+</section>
+
+<script>
+{
+const TAU=Math.PI*2,PI=Math.PI;
+const lerp=(a,b,t)=>a+(b-a)*t,clamp=(v,a,b)=>v<a?a:v>b?b:v,ease=t=>{t=clamp(t,0,1);return t*t*(3-2*t)};
+const C={body:'#ff6a45',shade:'#e2472a',hi:'rgba(255,240,226,.6)',spot:'#ff9673',line:'#47170f',white:'#fffdf8',pupil:'#1f1411',blush:'#ff9aab',inner:'#7c2119',tongue:'#ff8e86'};
+const GRAB=58;
+const BASE={x:0,y:0,rot:0,sx:1,sy:1,pivot:'feet',sink:0,legs:'stand',lp:0,aL:.22,aR:.22,oL:.15,oR:.15,eye:'open',blink:0,lx:0,ly:0,stalk:0,droop:0,mouth:'smile',mo:1,blush:.45,spin:0,mid:null};
+const pose=o=>Object.assign({},BASE,o);
+const mq=matchMedia('(prefers-color-scheme: dark)');
+const isDark=()=>{const t=document.documentElement.dataset.theme;return t?t==='dark':mq.matches};
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const DPR=()=>Math.min(2,window.devicePixelRatio||1);
+
+/* ---------- primitives ---------- */
+function ell(c,x,y,rx,ry,r=0){c.beginPath();c.ellipse(x,y,Math.abs(rx),Math.abs(ry),r,0,TAU)}
+function ink(c,w=3){c.lineWidth=w;c.strokeStyle=C.line;c.lineCap='round';c.lineJoin='round';c.stroke()}
+function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+function limb(c,a,k,b,w){c.beginPath();c.moveTo(a[0],a[1]);c.quadraticCurveTo(k[0],k[1],b[0],b[1]);c.lineCap='round';c.lineJoin='round';c.strokeStyle=C.line;c.lineWidth=w+5;c.stroke();c.strokeStyle=C.body;c.lineWidth=w;c.stroke()}
+
+/* ---------- Clawd pixel rig ---------- */
+const K={b:'#d97757',d:'#b85d3f',h:'#ea9a7e',e:'#1f1a17'},LEGX=[-32,-16,8,24];
+function legsK(c,p,sk){const bot=-16+sk;c.fillStyle=K.b;LEGX.forEach((x,i)=>{let y1;
+  if(p.legs==='dangle')y1=bot+18+Math.sin(p.lp+i*1.7)*5;else y1=-(p.legs==='walk'?Math.max(0,Math.sin(p.lp+(i%2)*PI))*6:0);
+  if(y1>bot)c.fillRect(x,bot,8,y1-bot)})}
+function armK(c,p,s,sk){const a=s<0?p.aL:p.aR,o=s<0?p.oL:p.oR;c.save();c.translate(s*40,-36+sk);c.scale(s,1);c.rotate(-a*1.35+(o>.6?Math.sin(o*20)*.08:0));c.fillStyle=K.b;c.fillRect(-4,-6,18,12);c.fillStyle=K.d;c.fillRect(-4,3,18,3);c.restore()}
+function bodyK(c,p,sk){const t=-64+sk;c.fillStyle=K.b;c.fillRect(-40,t,80,48);c.fillStyle=K.d;c.fillRect(-40,t+42,80,6);c.fillStyle=K.h;c.fillRect(-40,t,80,4);
+  if(p.blush>.6){c.globalAlpha=Math.min(1,(p.blush-.6)*2.2);c.fillStyle='#ff9aa0';c.fillRect(-36,t+28,10,5);c.fillRect(26,t+28,10,5);c.globalAlpha=1}
+  if(p.mouth==='o'||p.mouth==='open'){const m=p.mo,o=p.mouth==='o',w=(o?6:10)*m,h=o?5*m:5+8*m;c.fillStyle=K.e;c.fillRect(-w/2,t+29,w,h)}}
+function eyesK(c,p,sk){const t=-64+sk,e=p.eye;c.fillStyle=K.e;
+  for(const s of[-1,1]){const cx=s*20,x=cx-4+p.lx*3,y=t+8+p.ly*3,B=(a,b,w=4,h=4)=>c.fillRect(cx+a,t+b,w,h),L=s<0?-6:2;
+    switch(e){
+      case'sleep':B(-6,16,12,3);B(-6,13,3,3);B(3,13,3,3);break;
+      case'happy':B(-6,16);B(-2,12);B(2,16);break;
+      case'tight':B(L,8);B(-2,12);B(L,16);break;
+      case'dizzy':if(Math.sin(p.spin*1.5)>0){B(-6,8);B(2,8);B(-2,12);B(-6,16);B(2,16)}else{B(-2,8);B(-6,12);B(-2,12);B(2,12);B(-2,16)}break;
+      case'wide':c.fillRect(x-1,y-2,10,20);c.fillStyle='#fff';c.fillRect(x+1,y,3,3);c.fillStyle=K.e;break;
+      default:{const h=Math.max(3,16*(1-p.blink));c.fillRect(x,y+(16-h)/2,8,h);
+        if(e==='angry'){c.fillStyle=K.b;c.beginPath();if(s<0){c.moveTo(x-1,y-1);c.lineTo(x+9,y+7);c.lineTo(x+9,y-1)}else{c.moveTo(x+9,y-1);c.lineTo(x-1,y+7);c.lineTo(x-1,y-1)}c.fill();c.fillStyle=K.e}}}}}
+function drawPet(c,gx,gy,S,p){
+  c.save();c.translate(gx,gy);c.scale(S,S);
+  const top=p.pivot==='top',feet=top?p.y+GRAB*p.sy*Math.cos(p.rot):p.y,k=1/(1+Math.max(0,-feet)/70);
+  ell(c,p.x-(top?Math.sin(p.rot)*GRAB:0),0,46*k,6.5*k);c.fillStyle=`rgba(70,40,20,${(.2*k).toFixed(3)})`;c.fill();
+  c.translate(p.x,p.y);c.rotate(p.rot);c.scale(p.sx,p.sy);if(top)c.translate(0,GRAB);
+  const sk=p.legs==='tuck'?14:p.sink;
+  legsK(c,p,sk);armK(c,p,-1,sk);armK(c,p,1,sk);bodyK(c,p,sk);if(p.mid)p.mid(c);eyesK(c,p,sk);
+  c.restore();
+}
+
+/* ---------- effects ---------- */
+function txt(c,t,x,y,size,a,col){if(a<=0)return;c.globalAlpha=a;c.font=`${size}px Jua, "Noto Sans KR", sans-serif`;c.textAlign='center';c.textBaseline='middle';c.lineWidth=4;c.strokeStyle='#fff';c.lineJoin='round';c.strokeText(t,x,y);c.fillStyle=col;c.fillText(t,x,y);c.globalAlpha=1}
+function zzz(c,t,x,y){for(let k=0;k<3;k++){const u=(t*.42+k/3)%1;txt(c,'Z',x+u*26+Math.sin(u*6)*4,y-u*50,11+u*12,Math.sin(u*PI),'#3d6fb6')}}
+function heart(c,x,y,s){c.beginPath();c.moveTo(x,y+s*.9);c.bezierCurveTo(x-s*1.7,y-s*.1,x-s*.8,y-s*1.4,x,y-s*.45);c.bezierCurveTo(x+s*.8,y-s*1.4,x+s*1.7,y-s*.1,x,y+s*.9);c.fillStyle='#ff4f7b';c.fill();ink(c,2)}
+function hearts(c,t,x,y){for(let k=0;k<3;k++){const u=(t*.6+k/3)%1;c.globalAlpha=Math.sin(u*PI);heart(c,x+(k-1)*30+Math.sin(u*7+k)*5,y-u*44,5+u*3.5);c.globalAlpha=1}}
+function notes(c,t,x,y){const g=['♪','♫','♪'];for(let k=0;k<3;k++){const u=(t*.55+k/3)%1;txt(c,g[k],x+(k-1)*38+Math.sin(u*8)*5,y-u*40,17+u*6,Math.sin(u*PI),k%2?'#0d6b77':'#ff5a3c')}}
+function sweat(c,x,y,a=1){if(a<=0)return;c.globalAlpha=a;c.beginPath();c.moveTo(x,y-8);c.quadraticCurveTo(x+6.5,y+1,x,y+4.5);c.quadraticCurveTo(x-6.5,y+1,x,y-8);c.fillStyle='#9bd9f7';c.fill();ink(c,2);c.globalAlpha=1}
+function star(c,x,y,r){c.beginPath();for(let i=0;i<10;i++){const a=-PI/2+i*PI/5,q=i%2?r*.45:r;c.lineTo(x+Math.cos(a)*q,y+Math.sin(a)*q)}c.closePath();c.fillStyle='#ffd23f';c.fill();ink(c,1.8)}
+function stars(c,t,x,y){for(let k=0;k<3;k++){const a=t*4+k*TAU/3;star(c,x+Math.cos(a)*32,y+Math.sin(a)*9,5.5)}}
+function dust(c,w,x,k=1){if(w>=1)return;for(const s of[-1,1])for(let i=0;i<3;i++){const q=(3+w*9)*(1-i*.22)*(.6+.4*k);ell(c,x+s*(34+w*46*k+i*10),-3-w*8-i*2,q,q*.8);c.globalAlpha=(1-w)*.95;c.fillStyle='#fffaf0';c.fill();c.lineWidth=1.5;c.strokeStyle='rgba(120,90,60,.45)';c.stroke();c.globalAlpha=1}}
+function walkDust(c,t,x,dir){for(let k=0;k<2;k++){const w=(t*2.4+k*.5)%1,q=2+w*4;ell(c,x-dir*(48+w*16),-3-w*7,q,q*.8);c.globalAlpha=(1-w)*.7;c.fillStyle='#fffaf0';c.fill();c.lineWidth=1.3;c.strokeStyle='rgba(120,90,60,.4)';c.stroke();c.globalAlpha=1}}
+function steam(c,t,x,y){for(const s of[-1,1])for(let k=0;k<2;k++){const u=(t*1.5+k*.5+(s>0?.25:0))%1,q=4+u*7;ell(c,x+s*(26+u*16),y-u*22,q,q);c.globalAlpha=(1-u)*.9;c.fillStyle='#fff';c.fill();c.lineWidth=1.6;c.strokeStyle='rgba(60,60,60,.35)';c.stroke();c.globalAlpha=1}}
+function vein(c,t,x,y){const s=1+.15*Math.sin(t*12);c.save();c.translate(x,y);c.scale(s,s);c.beginPath();for(const[a,b]of[[1,1],[1,-1],[-1,1],[-1,-1]]){c.moveTo(a*2.5,b*8);c.quadraticCurveTo(a*2.5,b*2.5,a*8,b*2.5)}c.lineWidth=3.2;c.strokeStyle='#e3261b';c.lineCap='round';c.stroke();c.restore()}
+function ripple(c,x,y,k){ell(c,x,y,4+k*18,4+k*18);c.globalAlpha=1-k;c.lineWidth=3;c.strokeStyle='#ff5a3c';c.stroke();c.globalAlpha=1}
+function bang(c,x,y,w){if(w>1.1)return;const s=w<.12?w/.12*1.25:1+.25*Math.exp(-(w-.12)*10),a=w>.8?1-(w-.8)/.3:1;c.save();c.translate(x,y);c.scale(s,s);txt(c,'!',0,0,32,a,'#e3261b');c.restore()}
+function speedLines(c,x,y){c.beginPath();for(const k of[-22,0,22]){const o=Math.abs(k)*.3;c.moveTo(x+k,y-o);c.lineTo(x+k,y-20-o)}c.lineWidth=2.5;c.strokeStyle='rgba(13,60,70,.35)';c.lineCap='round';c.stroke()}
+function bubble(c,t,x,y){c.font='16px Jua, "Noto Sans KR", sans-serif';const w=c.measureText(t).width+20,h=28;
+  rr(c,x-w/2,y-h/2,w,h,11);c.fillStyle='#fff';c.fill();ink(c,2.2);
+  c.beginPath();c.moveTo(x+w*.12,y+h/2-1.5);c.lineTo(x+w*.42,y+h/2+10);c.lineTo(x+w*.36,y+h/2-1.5);c.fillStyle='#fff';c.fill();ink(c,2.2);
+  c.fillRect(x+w*.12+1.5,y+h/2-4,w*.24-3,3);
+  c.fillStyle=C.line;c.textAlign='center';c.textBaseline='middle';c.fillText(t,x,y+1)}
+function waveLines(c,t){c.globalAlpha=.45+.35*Math.sin(t*14);c.beginPath();c.arc(44,-42,20,-1.25,-.45);c.moveTo(44+28*Math.cos(-1.2),-42+28*Math.sin(-1.2));c.arc(44,-42,28,-1.2,-.5);c.lineWidth=2.4;c.strokeStyle=C.line;c.lineCap='round';c.stroke();c.globalAlpha=1}
+function tap(c,x,y,z=1){c.save();c.translate(x,y);c.scale(z,z);ell(c,0,0,13,13);c.fillStyle='rgba(255,255,255,.55)';c.fill();c.lineWidth=2.5;c.strokeStyle='rgba(30,30,30,.45)';c.stroke();ell(c,0,0,6,6);c.fillStyle='rgba(255,255,255,.95)';c.fill();c.restore()}
+const fist=tap,palm=tap,arrow=tap;
+
+/* ---------- poses ---------- */
+const blinkF=t=>{const u=t%3.6;if(u<.15)return Math.sin(u/.15*PI);if(u>.3&&u<.45&&Math.floor(t/3.6)%3===2)return Math.sin((u-.3)/.15*PI);return 0};
+const SEQ=[[0,0],[.85,-.15],[.85,-.15],[0,.15],[-.85,-.1],[-.5,.35],[0,0],[0,0]];
+const lookAround=t=>{const k=Math.floor(t/1.3),f=ease((t/1.3%1)/.18),a=SEQ[k%SEQ.length],b=SEQ[(k+1)%SEQ.length];return[lerp(a[0],b[0],f),lerp(a[1],b[1],f)]};
+function follow(p,dx,dy,t,reach){
+  const d=Math.hypot(dx,dy)||1,m=Math.min(1,d/50);
+  p.lx=dx/d*m;p.ly=dy/d*m;p.stalk=clamp(dx/260,-.32,.32);p.rot+=clamp(dx/1400,-.05,.05);
+  if(!reach)return p;
+  const r=clamp(1-(d-50)/110,0,1);
+  if(r>0){const R=dx>0,ka=R?'aR':'aL',ko=R?'oR':'oL';p[ka]=lerp(p[ka],.95,r);p[ko]=lerp(p[ko],.25+.75*(.5+.5*Math.sin(t*12)),r)}
+  if(r>.6){p.eye='wide';p.mouth='o';p.mo=.9;p.blink=0}
+  return p;
+}
+const P={
+  idle(t){const b=Math.sin(t*2.4),[lx,ly]=lookAround(t),u=t%4.4,sn=u>3.7?Math.abs(Math.sin((u-3.7)/.7*PI*2)):0;
+    return pose({sy:1+.025*b,sx:1-.018*b,sink:-b,blink:blinkF(t),lx,ly,stalk:.07*Math.sin(t*1.3)+lx*.08,aL:.22+.03*b,aR:.22+.03*b+sn*.18,oR:.15+sn*.65})},
+  walk(t,dir){const lp=t*13;return pose({legs:'walk',lp,sink:1.6*Math.abs(Math.sin(lp)),rot:dir*.05,lx:dir*.85,ly:.05,stalk:-dir*.14+.04*Math.sin(lp*2),aL:.3+.08*Math.sin(lp),aR:.3+.08*Math.sin(lp+PI),oL:.25,oR:.25,mouth:'cat',blink:blinkF(t)})},
+  sleep(t){const b=Math.sin(t*1.5);return pose({legs:'tuck',sink:9,sy:1+.03*b,sx:1-.022*b,eye:'sleep',droop:.85,aL:-.35,aR:-.35,oL:0,oR:0,mouth:'o',mo:.65+.3*(b*.5+.5),blush:.65,stalk:.03*b})},
+  drag(t,a){return pose({pivot:'top',rot:a,sx:.95,sy:1.07,legs:'dangle',lp:t*16,aL:.82+.12*Math.sin(t*9),aR:.82+.12*Math.sin(t*9+1.6),oL:.5+.5*Math.sin(t*13),oR:.5+.5*Math.sin(t*13+2),eye:'wide',ly:.55,lx:-a*.8,mouth:'wavy',blush:.3,stalk:-a*.5,droop:.3,mid:c=>fist(c,0,-GRAB-1,.8)})},
+  fall(t,a=0){return pose({legs:'dangle',lp:t*20,aL:.92,aR:.92,oL:.85,oR:.85,eye:'wide',ly:.7,mouth:'o',mo:1.25,sx:.93,sy:1.09,rot:a+.05*Math.sin(t*22),stalk:.12*Math.sin(t*9)})},
+  land(w,k,dz){const q=Math.exp(-w*6)*Math.cos(w*21),sq=k*q,up=Math.max(0,q)*k;
+    return pose({sy:1-.3*sq,sx:1+.24*sq,sink:Math.max(0,sq)*12,eye:w<.45?'tight':(dz?'dizzy':'open'),spin:w*9,mouth:w<.45||dz?'wavy':'smile',aL:.22+.4*up,aR:.22+.4*up,oL:.3,oR:.3,stalk:.25*Math.sin(w*14)*Math.exp(-w*3)})},
+  dizzy(t){return pose({eye:'dizzy',spin:t*9,mouth:'wavy',rot:.08*Math.sin(t*4.5),stalk:.22*Math.sin(t*4.5+.8),aL:.15,aR:.15,oL:.4,oR:.4,blush:.2})},
+  pet(t,hand){const s=Math.sin(t*5.5);return pose({eye:'happy',blush:1,mouth:'grin',mo:.9,rot:.06*Math.sin(t*5.5-.6),sy:.975+.02*Math.sin(t*11),sx:1.02,sink:1,aL:.45+.1*s,aR:.45-.1*s,oL:.35,oR:.35,stalk:.2*Math.sin(t*5.5-.9),droop:.3,mid:hand?c=>palm(c,13*s,-64):null})},
+  poke(w){
+    if(w<.5){const j=w/.5,h=Math.sin(j*PI);return pose({y:-h*28,sy:1+.12*h,sx:1-.08*h,eye:'wide',ly:-.2,aL:.95,aR:.95,oL:1,oR:1,mouth:'o',mo:1.3,legs:'dangle',lp:w*30,stalk:.15*Math.sin(w*30)})}
+    const v=w-.5,q=Math.exp(-v*9)*Math.cos(v*26),a=lerp(.95,.28,ease(v/.5));
+    return pose({sy:1-.18*q,sx:1+.14*q,sink:Math.max(0,q)*6,eye:'wide',lx:.6,ly:-.35,aL:a,aR:a,oL:.5,oR:.5,mouth:v<.6?'o':'frown',blush:.3})},
+  wave(t){const w=Math.sin(t*7);return pose({aR:.9+.1*w,oR:.5+.5*Math.sin(t*14),aL:.2,oL:.15,rot:-.04+.02*w,blink:blinkF(t),mouth:'grin',mo:.85,blush:.7,stalk:.06*w,sy:1+.015*Math.sin(t*3.5)})},
+  excited(t){const ph=(t*2.4)%1,h=Math.sin(ph*PI),l=Math.pow(1-h,8);
+    return pose({y:-h*16,sy:1+.08*h-.14*l,sx:1-.05*h+.12*l,legs:h>.3?'dangle':'stand',lp:t*20,aL:.9+.1*Math.sin(t*16),aR:.9+.1*Math.sin(t*16+PI),oL:.5+.5*Math.sin(t*18),oR:.5+.5*Math.sin(t*18+PI),eye:'happy',mouth:'grin',blush:1,stalk:.16*Math.sin(t*9)})},
+  yawn(u){
+    if(u<1)return pose({blink:.5,droop:.15,rot:.03*Math.sin(u*3),mouth:'flat',stalk:.04});
+    if(u<2.6){const m=Math.sin((u-1)/1.6*PI);return pose({blink:.5+.5*m,eye:m>.5?'tight':'open',mouth:'open',mo:.35+m*1.05,aL:.2+.75*m,aR:.2+.75*m,oL:.2+.5*m,oR:.2+.5*m,sy:1+.06*m,sx:1-.04*m,droop:.15*(1-m)})}
+    if(u<4.2){const n=ease((u-2.6)/1.4);return pose({blink:.5+.5*n,droop:.15+.45*n,sink:2.5*n,rot:.06*n,mouth:'smile',stalk:.05*n})}
+    const v=u-4.2;return pose({blink:v<.25?0:.45,eye:v<.25?'wide':'open',droop:v<.25?0:.12,mouth:v<.4?'o':'flat',mo:.8,stalk:.1*Math.sin(v*25)*Math.exp(-v*5)})},
+  angry(t){const s=Math.sin(t*22);return pose({x:1.3*s,eye:'angry',ly:.1,mouth:'frown',blush:0,sy:1.03,aL:.86+.05*s,aR:.86-.05*s,oL:.55+.45*Math.sin(t*15),oR:.55+.45*Math.sin(t*15+1.2),stalk:.04*s})}
+};
+function swing(st,vx,dt,div){st.a=st.a||0;st.v=st.v||0;const tg=clamp(vx/div,-.9,.9);st.v+=(55*(tg-st.a)-6.5*st.v)*dt;st.a+=st.v*dt}
+
+/* ---------- gallery cards ---------- */
+const ANIM={
+  idle:t=>({p:P.idle(t)}),
+  walk:(t,dt,st,U)=>{
+    const R=Math.max(16,U.w/2-66),sp=38,T1=2*R/sp,cyc=2*T1+1.4,u=t%cyc;let x,dir,mv=true;
+    if(u<T1){x=-R+sp*u;dir=1}else if(u<T1+.7){x=R;dir=1;mv=false}else if(u<2*T1+.7){x=R-sp*(u-T1-.7);dir=-1}else{x=-R;dir=-1;mv=false}
+    let p;if(mv)p=P.walk(t,dir);else{p=P.idle(t);p.lx=dir*.85;p.ly=0;p.stalk=dir*.1}
+    p.x=x;return{p,fx:mv?c=>walkDust(c,t,x,dir):null}},
+  sleep:t=>({p:P.sleep(t),fx:c=>zzz(c,t,34,-56)}),
+  drag:(t,dt,st)=>{const cx=50*Math.sin(t*1.6),cy=-104+9*Math.sin(t*3.2);swing(st,80*Math.cos(t*1.6),dt,160);
+    const p=P.drag(t,st.a);p.x=cx;p.y=cy;return{p,fx:c=>sweat(c,cx+38,cy+12)}},
+  fall:t=>{const u=t%3.6;
+    if(u<.6){const k=u/.6,y=-190+190*k*k,p=P.fall(t);p.y=y;return{p,fx:c=>{speedLines(c,0,y-80);sweat(c,42,y-60)}}}
+    const w=u-.6;
+    if(w<1)return{p:P.land(w,1,true),fx:c=>{dust(c,w*1.5,0);if(w>.45)stars(c,t,0,-80)}};
+    if(w<2.2)return{p:P.dizzy(t),fx:c=>stars(c,t,0,-80)};
+    const v=w-2.2,p=P.idle(t);p.stalk+=.3*Math.sin(v*28)*Math.exp(-v*4);if(v<.3)p.eye='tight';return{p}},
+  pet:t=>({p:P.pet(t,true),fx:c=>hearts(c,t,0,-90)}),
+  poke:t=>{const u=t%2.8;
+    if(u<.6){const k=ease(u/.6);return{p:P.idle(t),fx:c=>arrow(c,lerp(72,20,k),lerp(-112,-40,k))}}
+    const w=u-.6,p=P.poke(w),py=p.y,m=Math.min(w,.5);
+    return{p,fx:c=>{if(w<.35)ripple(c,20,-40,w/.35);bang(c,44,-88+py,w);arrow(c,20+m*90,-40-m*80);if(w>.5)sweat(c,44,-58,1-(w-.5)/1.6)}}},
+  wave:t=>({p:P.wave(t),fx:c=>{bubble(c,'안녕!',-80,-90);waveLines(c,t)}}),
+  excited:t=>{const p=P.excited(t),py=p.y;return{p,fx:c=>notes(c,t,0,-96+py*.5)}},
+  yawn:t=>{const u=t%5,p=P.yawn(u);return{p,fx:c=>{if(u>1.4&&u<2.6)sweat(c,-20,-44,Math.sin((u-1.4)/1.2*PI));if(u>2.9&&u<4.2){const k=(u-2.9)/1.3;txt(c,'z',24+k*12,-64-k*26,12+k*6,Math.sin(k*PI),'#3d6fb6')}}}},
+  angry:t=>({p:P.angry(t),fx:c=>{steam(c,t,0,-76);vein(c,t,-46,-78)}}),
+  look:(t,dt,st,U,cd)=>{let tx,ty,show=!cd.ptr;if(cd.ptr)[tx,ty]=cd.ptr;else{tx=100*Math.sin(t*.8);ty=-96+55*Math.sin(t*1.9)}
+    const p=P.idle(t);follow(p,tx,ty+48,t,true);return{p,fx:show?c=>arrow(c,tx,ty):null}}
+};
+function stage(c,w,h,gy,night){
+  const nt=night||isDark(),g=c.createLinearGradient(0,0,0,gy);
+  g.addColorStop(0,night?'#16264b':nt?'#0f2c40':'#84cfe3');g.addColorStop(1,night?'#3b5683':nt?'#2b5b6f':'#e6f7f6');
+  c.fillStyle=g;c.fillRect(0,0,w,gy);
+  if(night){ell(c,w*.84,h*.17,11,11);c.fillStyle='#fff3c4';c.fill();c.fillStyle='rgba(255,255,255,.8)';for(const[a,b]of[[.12,.12],[.3,.26],[.5,.08],[.66,.3],[.94,.4],[.2,.42]]){ell(c,w*a,h*b,1.3,1.3);c.fill()}}
+  c.fillStyle=nt?'#1f4a63':'#5fbdd0';c.fillRect(0,gy-h*.07,w,h*.07);
+  c.fillStyle=nt?'#3f3527':'#f4dcaa';c.fillRect(0,gy,w,h-gy);
+  c.fillStyle=nt?'#4d4130':'#f9e9c6';c.fillRect(0,gy,w,3);
+  c.fillStyle=nt?'#5a4c38':'#e7c98f';for(const[a,b,q]of[[.1,.5,3],[.28,.78,2],[.76,.42,2.6],[.92,.8,2]]){ell(c,w*a,gy+(h-gy)*b,q*1.4,q);c.fill()}
+}
+const cards=[...document.querySelectorAll('.card')].map(el=>{const cv=el.querySelector('canvas');return{el,cv,ctx:cv.getContext('2d'),k:el.dataset.k,t:0,st:{},vis:false,w:0,h:0,d:1,S:1,gy:0,ptr:null}});
+const byCv=new Map(cards.map(cd=>[cd.cv,cd]));
+const cardRO=new ResizeObserver(es=>{for(const e of es){const cd=byCv.get(e.target);cd.w=cd.cv.clientWidth;cd.h=cd.cv.clientHeight;cd.d=DPR();cd.cv.width=Math.round(cd.w*cd.d);cd.cv.height=Math.round(cd.h*cd.d);drawCard(cd,0)}});
+const cardIO=new IntersectionObserver(es=>{for(const e of es)byCv.get(e.target).vis=e.isIntersecting},{rootMargin:'80px'});
+for(const cd of cards){cardRO.observe(cd.cv);cardIO.observe(cd.cv)}
+const lk=cards.find(cd=>cd.k==='look');
+if(lk){lk.cv.style.touchAction='none';lk.cv.addEventListener('pointermove',e=>{lk.ptr=[(e.offsetX-lk.w/2)/lk.S,(e.offsetY-lk.gy)/lk.S]});lk.cv.addEventListener('pointerleave',()=>{lk.ptr=null})}
+function drawCard(cd,dt){
+  if(!cd.w)return;cd.t+=dt;
+  const c=cd.ctx,w=cd.w,h=cd.h,S=Math.min(w/230,h/155),gy=h*.8;cd.S=S;cd.gy=gy;
+  c.setTransform(cd.d,0,0,cd.d,0,0);c.clearRect(0,0,w,h);
+  stage(c,w,h,gy,cd.k==='sleep');
+  const r=ANIM[cd.k](cd.t,dt,cd.st,{w:w/S,h:h/S},cd);
+  drawPet(c,w/2,gy,S,r.p);
+  if(r.fx){c.save();c.translate(w/2,gy);c.scale(S,S);r.fx(c);c.restore()}
+}
+
+/* ---------- desktop playground ---------- */
+const desk=document.getElementById('desk'),dc=document.getElementById('dc'),dctx=dc.getContext('2d'),win=document.getElementById('win'),chip=document.getElementById('chip');
+let DW=0,DH=0,DD=1,DS=.8,DT=0,plats=[],lastAct=0,calm=reduce,clicks=[];
+const rub={dir:0,lastX:0,flips:[],last:-9};
+const ptr={x:0,y:0,in:false,down:false,moved:false,sx:0,sy:0,hist:[]};
+const pet={x:-80,y:0,vx:0,vy:0,st:'idle',t:0,dur:2,dir:1,tx:0,plat:0,sw:{a:0,v:0},ax:0,ay:0,vxs:0,k:1,dz:false,next:'idle',greet:false,cx:0,cy:-36,init:false};
+const NAMES={idle:'기본',walk:'걷는 중',sleep:'자는 중 · 누르면 깨요',drag:'끌려가는 중',fall:'떨어지는 중',land:'착지',dizzy:'어질어질',pet:'쓰다듬 받는 중',poke:'깜짝!',wave:'인사',excited:'신남',yawn:'하품',angry:'화남 · 그만 눌러요'};
+const nowS=()=>performance.now()/1000;
+function go(st,o={}){pet.st=st;pet.t=0;Object.assign(pet,o);chip.textContent='상태 · '+NAMES[st]}
+function groundBelow(x,y){let g=plats[0].y;for(const p of plats)if(x>=p.x0&&x<=p.x1&&p.y>=y-1&&p.y<g)g=p.y;return g}
+function layout(){
+  DW=dc.clientWidth;DH=dc.clientHeight;DD=DPR();dc.width=Math.round(DW*DD);dc.height=Math.round(DH*DD);DS=clamp(DW/360,.5,.85);
+  plats=[{x0:-1e4,x1:1e4,y:document.getElementById('task').offsetTop},{x0:win.offsetLeft+8,x1:win.offsetLeft+win.offsetWidth-8,y:win.offsetTop}];
+  if(!pet.init){pet.init=true;pet.y=plats[0].y;if(calm){pet.x=DW*.32;go('idle',{dur:4})}else{pet.x=-90;go('walk',{tx:DW*.32,dir:1,greet:true})}return}
+  if(!['drag','fall'].includes(pet.st)){const p=plats[pet.plat];pet.y=p.y;if(pet.plat>0&&(pet.x<p.x0||pet.x>p.x1))go('fall',{vx:0,vy:0});pet.x=clamp(pet.x,-100,DW+100)}
+}
+const deskRO=new ResizeObserver(layout);deskRO.observe(desk);
+function walkTo(far){const p=plats[pet.plat],lo=Math.max(p.x0,0)+60*DS,hi=Math.min(p.x1,DW)-60*DS;let tx;
+  if(far)tx=pet.x<(lo+hi)/2?hi:lo;else{tx=lerp(lo,hi,Math.random());if(pet.plat>0&&Math.random()<.3)tx=Math.random()<.5?p.x0-70:p.x1+70}
+  if(Math.abs(tx-pet.x)<40)tx=pet.x<(lo+hi)/2?hi:lo;go('walk',{tx,dir:tx>pet.x?1:-1})}
+function decide(){
+  if(calm)return go('idle',{dur:4});
+  if(DT-lastAct>20&&Math.random()<.55)return go('yawn',{next:'sleep'});
+  const r=Math.random();
+  if(r<.5)return walkTo(false);
+  if(r<.62)return go('wave',{dur:2.4});
+  if(r<.72)return go('excited',{dur:2.2});
+  if(r<.8)return go('yawn',{next:'idle'});
+  go('idle',{dur:2+Math.random()*3});
+}
+function update(dt){
+  pet.t+=dt;const S=DS;
+  switch(pet.st){
+    case'idle':if(pet.t>pet.dur)decide();break;
+    case'walk':{const d=pet.tx-pet.x;pet.dir=d>0?1:-1;pet.x+=pet.dir*Math.min(Math.abs(d),80*S*dt);
+      const p=plats[pet.plat];if(pet.plat>0&&(pet.x<p.x0||pet.x>p.x1)){go('fall',{vx:pet.dir*80*S,vy:0});break}
+      if(Math.abs(pet.tx-pet.x)<.5){if(pet.greet)go('wave',{dur:2.6,greet:false});else go('idle',{dur:2+Math.random()*2})}break}
+    case'drag':{const ox=pet.ax,k=Math.min(1,dt*25);pet.ax+=(clamp(ptr.x,0,DW)-pet.ax)*k;pet.ay+=(Math.min(ptr.y,plats[0].y-(GRAB*1.07+4)*S)-pet.ay)*k;
+      if(dt>0){pet.vxs=lerp(pet.vxs,(pet.ax-ox)/dt,.25);swing(pet.sw,pet.vxs,dt,900)}break}
+    case'fall':{const y0=pet.y;pet.vy+=2400*dt;pet.x+=pet.vx*dt;pet.y+=pet.vy*dt;const m=44*S;
+      if(pet.x<m){pet.x=m;pet.vx=Math.abs(pet.vx)*.55}if(pet.x>DW-m){pet.x=DW-m;pet.vx=-Math.abs(pet.vx)*.55}
+      if(pet.y<-160){pet.y=-160;if(pet.vy<0)pet.vy=0}
+      swing(pet.sw,0,dt,1);
+      if(pet.vy>0)for(let i=0;i<plats.length;i++){const p=plats[i];if(pet.x>=p.x0&&pet.x<=p.x1&&y0<=p.y+.5&&pet.y>=p.y){
+        const v=pet.vy,hard=v>1500||Math.abs(pet.vx)>1100;pet.y=p.y;pet.plat=i;pet.sw={a:0,v:0};go('land',{k:clamp(v/1300,.3,1),dz:hard,vx:0,vy:0});break}}
+      break}
+    case'land':if(pet.t>(pet.dz?1:.7)){if(pet.dz)go('dizzy',{dur:1.8});else go('idle',{dur:1.5})}break;
+    case'dizzy':if(pet.t>pet.dur)go('idle',{dur:1.2});break;
+    case'sleep':if(pet.t>30)go('yawn',{next:'idle'});break;
+    case'yawn':if(pet.t>(pet.next==='sleep'?4.2:5)){if(pet.next==='sleep')go('sleep');else go('idle',{dur:2})}break;
+    case'wave':case'excited':case'angry':if(pet.t>pet.dur)go('idle',{dur:1.5+Math.random()*2});break;
+    case'poke':if(pet.t>1.6)go('idle',{dur:2});break;
+    case'pet':if(nowS()-rub.last>.8){if(pet.t>3)go('excited',{dur:1.8});else go('idle',{dur:1.5})}break;
+  }
+}
+function deskPose(){
+  const S=DS,t=pet.t,T=DT;let p,fx=null,gx=pet.x,gy=pet.y;
+  const near=()=>ptr.in&&!ptr.down;
+  const look=(q,reach)=>{if(near())follow(q,(ptr.x-gx)/S-q.x,(ptr.y-gy)/S-q.y+48,T,reach);return q};
+  switch(pet.st){
+    case'walk':p=P.walk(T,pet.dir);if(near()&&Math.hypot(ptr.x-gx,ptr.y-gy)<220*S)look(p,false);fx=c=>walkDust(c,T,0,pet.dir);break;
+    case'sleep':p=P.sleep(T);fx=c=>zzz(c,T,34,-56);break;
+    case'drag':{p=P.drag(T,pet.sw.a);p.mid=null;gx=pet.ax;gy=groundBelow(pet.ax,pet.ay+GRAB*S);p.y=(pet.ay-gy)/S;const py=p.y;fx=c=>sweat(c,36,py+12);break}
+    case'fall':{p=P.fall(T,pet.sw.a);p.pivot='top';gy=groundBelow(pet.x,pet.y);p.y=(pet.y-GRAB*p.sy*S-gy)/S;const py=p.y;fx=c=>{if(pet.vy>300)speedLines(c,0,py-34)};break}
+    case'land':p=P.land(t,pet.k,pet.dz);fx=c=>{dust(c,t*1.5,0,pet.k);if(pet.dz&&t>.45)stars(c,T,0,-80)};break;
+    case'dizzy':p=P.dizzy(T);fx=c=>stars(c,T,0,-80);break;
+    case'pet':p=P.pet(T);fx=c=>hearts(c,T,0,-90);break;
+    case'poke':{p=P.poke(t);const py=p.y,cx=pet.cx,cy=pet.cy;fx=c=>{if(t<.35)ripple(c,cx,cy,t/.35);bang(c,44,-88+py,t)};break}
+    case'wave':p=look(P.wave(T),false);fx=c=>bubble(c,'안녕!',-80,-90);break;
+    case'excited':{p=P.excited(T);const py=p.y;fx=c=>notes(c,T,0,-96+py*.5);break}
+    case'yawn':p=P.yawn(Math.min(t,4.99));break;
+    case'angry':p=P.angry(T);fx=c=>{steam(c,T,0,-76);vein(c,T,-46,-78)};break;
+    default:p=look(P.idle(T),true);
+  }
+  return{p,fx,gx,gy};
+}
+function renderDesk(){
+  const c=dctx;c.setTransform(DD,0,0,DD,0,0);c.clearRect(0,0,DW,DH);
+  const r=deskPose();drawPet(c,r.gx,r.gy,DS,r.p);
+  if(r.fx){c.save();c.translate(r.gx,r.gy);c.scale(DS,DS);r.fx(c);c.restore()}
+}
+function hit(x,y,m=1){if(pet.st==='drag')return false;const cy=pet.y-34*DS;return((x-pet.x)/(66*DS*m))**2+((y-cy)/(44*DS*m))**2<1}
+function pos(e){const r=dc.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]}
+function touch(){lastAct=DT;calm=false}
+function startDrag(){clearTimeout(ptr.lpT);touch();ptr.moved=true;pet.sw={a:0,v:0};pet.vxs=0;go('drag',{ax:pet.x,ay:pet.y-GRAB*DS});dc.style.cursor='grabbing'}
+function rubStep(x){const d=x-rub.lastX;rub.lastX=x;if(Math.abs(d)<2||['fall','land','angry','drag'].includes(pet.st))return;const dir=Math.sign(d),s=nowS();
+  if(dir!==rub.dir){rub.dir=dir;rub.flips.push(s);rub.flips=rub.flips.filter(f=>s-f<1.2)}
+  if(rub.flips.length>=3){rub.last=s;touch();if(pet.st!=='pet')go('pet')}}
+dc.addEventListener('pointerdown',e=>{const[x,y]=pos(e);ptr.x=x;ptr.y=y;if(!hit(x,y))return;e.preventDefault();
+  try{dc.setPointerCapture(e.pointerId)}catch(_){}
+  ptr.down=true;ptr.sx=x;ptr.sy=y;ptr.moved=false;ptr.hist=[[x,y,performance.now()]];rub.lastX=x;rub.flips=[];touch();
+  if(pet.st==='fall')return startDrag();
+  ptr.lpT=setTimeout(()=>{if(ptr.down&&!ptr.moved)startDrag()},320)});
+dc.addEventListener('pointermove',e=>{const[x,y]=pos(e),n=performance.now();ptr.x=x;ptr.y=y;ptr.in=true;
+  if(ptr.down){ptr.hist.push([x,y,n]);while(ptr.hist.length>2&&n-ptr.hist[0][2]>100)ptr.hist.shift();
+    if(pet.st==='drag')return;
+    if(!ptr.moved&&Math.hypot(x-ptr.sx,y-ptr.sy)>6){ptr.moved=true;clearTimeout(ptr.lpT)}
+    if(ptr.moved){rubStep(x);if(pet.st!=='pet'&&!hit(x,y,1.25))startDrag()}return}
+  const h=hit(x,y);dc.style.cursor=h?'grab':'default';if(h)rubStep(x);else rub.lastX=x});
+function release(){if(!ptr.down)return;ptr.down=false;clearTimeout(ptr.lpT);dc.style.cursor='grab';
+  if(pet.st==='drag'){const h=ptr.hist,a=h[0],b=h[h.length-1],sp=Math.max(16,b[2]-a[2])/1000,fresh=performance.now()-b[2]<90;
+    const vx=fresh?clamp((b[0]-a[0])/sp,-2400,2400):0,vy=fresh?clamp((b[1]-a[1])/sp,-2400,2400):0;
+    pet.x=pet.ax;pet.y=Math.min(pet.ay+GRAB*1.07*DS,plats[0].y);go('fall',{vx,vy})}
+  else if(!ptr.moved){const s=nowS();clicks=clicks.filter(c=>s-c<2);clicks.push(s);touch();
+    pet.cx=(ptr.x-pet.x)/DS;pet.cy=(ptr.y-pet.y)/DS;
+    if(clicks.length>=4){clicks=[];go('angry',{dur:2.4})}else if(pet.st!=='angry')go('poke')}}
+dc.addEventListener('pointerup',release);dc.addEventListener('pointercancel',release);
+dc.addEventListener('pointerleave',()=>{ptr.in=false});
+document.getElementById('ctrl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!DW)return;const s=b.dataset.s;touch();
+  if(s==='drop'){pet.x=DW*(.2+.6*Math.random());pet.y=-40;pet.sw={a:.35,v:0};go('fall',{vx:(Math.random()-.5)*300,vy:0});return}
+  if(['drag','fall'].includes(pet.st))return;
+  if(s==='walk')walkTo(true);else if(s==='yawn')go('yawn',{next:'sleep'});else go(s,{dur:s==='idle'?5:2.6})});
+const clk=document.getElementById('clock'),tick=()=>{clk.textContent=new Date().toLocaleTimeString('ko-KR',{hour:'numeric',minute:'2-digit'})};tick();setInterval(tick,20000);
+
+/* ---------- gallery controls + loop ---------- */
+let speed=1,paused=reduce;
+const playBtn=document.getElementById('play');
+const setPlay=()=>{playBtn.textContent=paused?'재생':'일시정지';playBtn.setAttribute('aria-pressed',String(paused))};setPlay();
+playBtn.addEventListener('click',()=>{paused=!paused;setPlay()});
+for(const b of document.querySelectorAll('.seg button'))b.addEventListener('click',()=>{speed=+b.dataset.v;for(const o of document.querySelectorAll('.seg button'))o.setAttribute('aria-pressed',String(o===b))});
+let last=performance.now();
+function frame(n){
+  const real=Math.min(.05,(n-last)/1000);last=n;
+  const dt=paused?0:real*speed;
+  for(const cd of cards)if(cd.vis)drawCard(cd,dt);
+  if(DW&&plats.length){DT+=real;update(real);renderDesk()}
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
